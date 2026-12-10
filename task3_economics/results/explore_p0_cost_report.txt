@@ -1,0 +1,52 @@
+Runs: 1   tasks: 7   completed attempts: 7   submitted final outputs: 6   successful: 6   failed: 1   models: openai.gpt-6-luna
+  completed  = every attempt that ran, whatever its stop reason (context_limit included)
+  successful = a task whose result passed the suite's check
+  reviewed   = each submitted final output (one per task whose last attempt ended with submit); context_limit/max_steps stops have nothing to review
+  rework     = each task that did not pass the check, context_limit stops included
+
+Cache
+  model calls                      33  (+1 refused: context limit, not sent)
+  replayed from local .llm_cache   0 (0%)   <- not new measurements
+  gateway response-cache hits      0
+  gateway prompt cache             19 calls hit, 14 missed; 56,947 of 94,449 prompt tokens cached (60.3%)
+
+Tokens and cost per component (input scaled to billed prompt tokens; pricing.json)
+  component         tokens   share   cached         cost   share
+  tools             23,442   24.8%      63%    $0.001221   17.2%
+  system             3,596    3.8%      63%    $0.000187    2.6%
+  task               1,784    1.9%      63%    $0.000093    1.3%
+  memory                 0    0.0%        -    $0.000000    0.0%
+  history            1,839    1.9%      60%    $0.000102    1.4%
+  observations      63,787   67.5%      59%    $0.003653   51.4%
+  output             3,709                     $0.001854   26.1%
+  total                                        $0.007112
+
+Check against the gateway's billed cost (calls not replayed from .llm_cache)
+  pricing.json $0.007112   billed cost_usd $0.006997   difference +0.000115 (+1.64%)   calls without cost_usd: 0
+
+Cost model
+  T1_model_calls                     $0.007112  measured  logged tokens x pricing.json, agent and memory-backend calls
+  T2_tools_infrastructure            $0.003379  estimated measured wall clock 81.1 s x compute_per_hour 0.15 (upper bound: includes model latency)
+  T3_retries_failures                $0.003034  measured  T1+T2 of attempts that did not produce a success  [T1+T2 (not added again)]
+  T4_human_verification_rework          $70.00  estimated 6 submitted final outputs reviewed x 10 min + 1 failed tasks x 10 min, at $60.0/h
+  total (T1 + T2 + T4)                  $70.01
+
+Retry amplification (T3)
+  definition: 1/p = completed attempts per success, p = successes / completed attempts; extra cost = (1/p - 1) x mean T1+T2 per attempt, per success (attempts assumed independent)
+  p = 0.857   1/p = 1.167 attempts per success
+  T1+T2 per attempt $0.001499   per success $0.001748   extra from retries $0.000250 per success, $0.001499 in total
+
+Per task (completed = every attempt that ran; successful = passed the check)
+  per completed task     model    $0.001016   total       $10.00
+  per successful task    model    $0.001185   total       $11.67
+
+  task                            ok           stop steps att calls   prompt   cached    out     pricing      billed  wall s
+  explore_closed_todos            OK      submitted     4   1     4    7,470    4,183    141   $0.000523   $0.000507     5.9
+  explore_dead_config             OK      submitted     5   1     5   12,517    7,310    356   $0.000902   $0.000886    11.1
+  explore_deprecated_api          OK      submitted     4   1     4    9,034    4,097    334   $0.000825   $0.000809     9.3
+  explore_legacy_untested         OK      submitted     4   1     4    5,470    2,810    272   $0.000497   $0.000480     9.8
+  explore_name_mismatch           OK      submitted     4   1     4   11,639    5,900    288   $0.000920   $0.000904    10.8
+  explore_unused_stages            -  context_limit     8   1     7   31,042   22,858  1,649   $0.002076   $0.002060    23.0
+  explore_wrong_docstrings        OK      submitted     5   1     5   17,277    9,789    669   $0.001368   $0.001352    11.2
+
+json: task3_economics/results/explore_p0_cost_report.json

@@ -1,0 +1,333 @@
+{
+  "inputs": [
+    "/home/sayemah/Agenti_AI_Lab_2/task3_economics/logs/bench_luna_baseline"
+  ],
+  "pricing": "pricing.json (primary); usage.cost_usd billed (check)",
+  "definitions": {
+    "completed": "every attempt that ran, whatever its stop reason (context_limit included)",
+    "successful": "a task whose result passed the suite's check",
+    "reviewed": "each submitted final output (one per task whose last attempt ended with submit); context_limit/max_steps stops have nothing to review",
+    "rework": "each task that did not pass the check, context_limit stops included"
+  },
+  "tasks": 10,
+  "completed_attempts": 10,
+  "submitted_final_outputs": 10,
+  "successful_tasks": 10,
+  "failed_tasks": 0,
+  "models": [
+    "openai.gpt-6-luna"
+  ],
+  "totals": {
+    "calls": 83,
+    "refused": 0,
+    "replayed_local_cache": 0,
+    "gateway_cache_hits": 0,
+    "prompt_tokens": 334568,
+    "cached_prompt_tokens": 271710,
+    "completion_tokens": 9164,
+    "calls_with_cached_prefix": 63,
+    "cost_pricing": 0.015156349999999999,
+    "components": {
+      "tools": {
+        "tokens": 64192.691381934674,
+        "cached_tokens": 51711.57735194389,
+        "cost": 0.0020772550272682867
+      },
+      "system": {
+        "tokens": 9847.32174601766,
+        "cached_tokens": 7932.68718317017,
+        "cost": 0.000318656192187638
+      },
+      "task": {
+        "tokens": 6002.150290670057,
+        "cached_tokens": 4821.2931404935,
+        "cost": 0.00019582007517700457
+      },
+      "memory": {
+        "tokens": 0.0,
+        "cached_tokens": 0.0,
+        "cost": 0.0
+      },
+      "history": {
+        "tokens": 10934.859586177638,
+        "cached_tokens": 8237.371128154015,
+        "cost": 0.00041955976853449295
+      },
+      "observations": {
+        "tokens": 243590.97699519998,
+        "cached_tokens": 199007.07119623842,
+        "cost": 0.007563058936832578
+      },
+      "output": {
+        "tokens": 9164,
+        "cached_tokens": 0,
+        "cost": 0.004582
+      }
+    },
+    "billed_check": {
+      "fresh_calls": 83,
+      "calls_without_cost_usd": 0,
+      "cost_usd_billed": 0.014986125,
+      "cost_pricing_same_calls": 0.015156349999999999
+    }
+  },
+  "memory_backend": {
+    "calls": 0,
+    "refused": 0,
+    "replayed_local_cache": 0,
+    "gateway_cache_hits": 0,
+    "prompt_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 0,
+    "calls_with_cached_prefix": 0,
+    "cost_pricing": 0,
+    "components": {
+      "tools": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "system": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "task": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "memory": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "history": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "observations": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "output": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      }
+    },
+    "billed_check": {
+      "fresh_calls": 0,
+      "calls_without_cost_usd": 0,
+      "cost_usd_billed": 0,
+      "cost_pricing_same_calls": 0
+    }
+  },
+  "terms": {
+    "T1_model_calls": {
+      "cost": 0.015156349999999999,
+      "basis": "measured",
+      "how": "logged tokens x pricing.json, agent and memory-backend calls"
+    },
+    "T2_tools_infrastructure": {
+      "cost": 0.00725625,
+      "basis": "estimated",
+      "how": "measured wall clock 174.2 s x compute_per_hour 0.15 (upper bound: includes model latency)"
+    },
+    "T3_retries_failures": {
+      "cost": 0.0,
+      "basis": "measured",
+      "included_in": "T1+T2 (not added again)",
+      "how": "T1+T2 of attempts that did not produce a success",
+      "retry_amplification": {
+        "definition": "1/p = completed attempts per success, p = successes / completed attempts; extra cost = (1/p - 1) x mean T1+T2 per attempt, per success (attempts assumed independent)",
+        "p_success_per_attempt": 1.0,
+        "amplification_1_over_p": 1.0,
+        "machine_cost_per_attempt": 0.0022412599999999997,
+        "machine_cost_per_success": 0.0022412599999999997,
+        "extra_cost_per_success": 0.0,
+        "extra_cost_total": 0.0
+      }
+    },
+    "T4_human_verification_rework": {
+      "cost": 100.0,
+      "basis": "estimated",
+      "review": 100.0,
+      "rework": 0.0,
+      "how": "10 submitted final outputs reviewed x 10 min + 0 failed tasks x 10 min, at $60.0/h"
+    },
+    "total": 100.0224126
+  },
+  "per_completed_task": {
+    "model": 0.001515635,
+    "total": 10.00224126
+  },
+  "per_successful_task": {
+    "model": 0.001515635,
+    "total": 10.00224126
+  },
+  "per_task": [
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench01_to_str_none",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 12,
+      "attempts": 1,
+      "calls": 12,
+      "prompt_tokens": 40885,
+      "cached_prompt_tokens": 35289,
+      "completion_tokens": 546,
+      "cost_pricing": 0.0013253899999999999,
+      "cost_billed": 0.00130844,
+      "wall_clock_s": 22.39,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench02_validation_index",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 8,
+      "attempts": 1,
+      "calls": 8,
+      "prompt_tokens": 30798,
+      "cached_prompt_tokens": 24670,
+      "completion_tokens": 747,
+      "cost_pricing": 0.0013862000000000002,
+      "cost_billed": 0.0013697499999999999,
+      "wall_clock_s": 16.15,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench03_negative_amounts",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 7,
+      "attempts": 1,
+      "calls": 7,
+      "prompt_tokens": 21224,
+      "cached_prompt_tokens": 16007,
+      "completion_tokens": 1161,
+      "cost_pricing": 0.001392695,
+      "cost_billed": 0.0013755199999999999,
+      "wall_clock_s": 16.93,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench04_thousands_sep",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 7,
+      "attempts": 1,
+      "calls": 7,
+      "prompt_tokens": 27305,
+      "cached_prompt_tokens": 21094,
+      "completion_tokens": 1699,
+      "cost_pricing": 0.0018368149999999999,
+      "cost_billed": 0.00181974,
+      "wall_clock_s": 20.26,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench05_shared_errors",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 7,
+      "attempts": 1,
+      "calls": 7,
+      "prompt_tokens": 29135,
+      "cached_prompt_tokens": 22277,
+      "completion_tokens": 677,
+      "cost_pricing": 0.0014185200000000002,
+      "cost_billed": 0.0014013699999999999,
+      "wall_clock_s": 12.35,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench06_csv_delimiter",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 8,
+      "attempts": 1,
+      "calls": 8,
+      "prompt_tokens": 25521,
+      "cached_prompt_tokens": 20253,
+      "completion_tokens": 558,
+      "cost_pricing": 0.00114003,
+      "cost_billed": 0.0011230049999999998,
+      "wall_clock_s": 13.85,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench07_parse_loose",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 7,
+      "attempts": 1,
+      "calls": 7,
+      "prompt_tokens": 16971,
+      "cached_prompt_tokens": 12878,
+      "completion_tokens": 376,
+      "cost_pricing": 0.0008284050000000002,
+      "cost_billed": 0.0008113549999999999,
+      "wall_clock_s": 13.54,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench08_default_stages",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 12,
+      "attempts": 1,
+      "calls": 12,
+      "prompt_tokens": 76921,
+      "cached_prompt_tokens": 67755,
+      "completion_tokens": 2184,
+      "cost_pricing": 0.0029152999999999996,
+      "cost_billed": 0.00289795,
+      "wall_clock_s": 29.38,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench09_project_root",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 9,
+      "attempts": 1,
+      "calls": 9,
+      "prompt_tokens": 42554,
+      "cached_prompt_tokens": 34547,
+      "completion_tokens": 715,
+      "cost_pricing": 0.001703845,
+      "cost_billed": 0.001686695,
+      "wall_clock_s": 18.3,
+      "retries": 0
+    },
+    {
+      "run": "bench_luna_baseline",
+      "task_id": "bench10_deprecated_decorator",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 6,
+      "attempts": 1,
+      "calls": 6,
+      "prompt_tokens": 23254,
+      "cached_prompt_tokens": 16940,
+      "completion_tokens": 501,
+      "cost_pricing": 0.00120915,
+      "cost_billed": 0.0011923,
+      "wall_clock_s": 11.0,
+      "retries": 0
+    }
+  ]
+}

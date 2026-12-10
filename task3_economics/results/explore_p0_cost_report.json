@@ -3,10 +3,17 @@
     "/home/sayemah/Agenti_AI_Lab_2/task3_economics/logs/explore_p0"
   ],
   "pricing": "pricing.json (primary); usage.cost_usd billed (check)",
+  "definitions": {
+    "completed": "every attempt that ran, whatever its stop reason (context_limit included)",
+    "successful": "a task whose result passed the suite's check",
+    "reviewed": "each submitted final output (one per task whose last attempt ended with submit); context_limit/max_steps stops have nothing to review",
+    "rework": "each task that did not pass the check, context_limit stops included"
+  },
   "tasks": 7,
-  "completed_tasks": 6,
+  "completed_attempts": 7,
+  "submitted_final_outputs": 6,
   "successful_tasks": 6,
-  "attempts": 7,
+  "failed_tasks": 1,
   "models": [
     "openai.gpt-6-luna"
   ],
@@ -133,24 +140,33 @@
       "cost": 0.003033996666666667,
       "basis": "measured",
       "included_in": "T1+T2 (not added again)",
-      "how": "T1+T2 of attempts that did not end in a solved task"
+      "how": "T1+T2 of attempts that did not produce a success",
+      "retry_amplification": {
+        "definition": "1/p = completed attempts per success, p = successes / completed attempts; extra cost = (1/p - 1) x mean T1+T2 per attempt, per success (attempts assumed independent)",
+        "p_success_per_attempt": 0.8571428571428571,
+        "amplification_1_over_p": 1.1666666666666667,
+        "machine_cost_per_attempt": 0.001498698095238095,
+        "machine_cost_per_success": 0.001748481111111111,
+        "extra_cost_per_success": 0.00024978301587301596,
+        "extra_cost_total": 0.0014986980952380958
+      }
     },
     "T4_human_verification_rework": {
-      "cost": 80.0,
+      "cost": 70.0,
       "basis": "estimated",
-      "review": 70.0,
+      "review": 60.0,
       "rework": 10.0,
-      "how": "7 reviewed attempts (all) x 10 min + 1 failed tasks x 10 min, at $60.0/h"
+      "how": "6 submitted final outputs reviewed x 10 min + 1 failed tasks x 10 min, at $60.0/h"
     },
-    "total": 80.01049088666667
+    "total": 70.01049088666667
   },
   "per_completed_task": {
-    "model": 0.0011852866666666668,
-    "total": 13.335081814444445
+    "model": 0.00101596,
+    "total": 10.001498698095238
   },
   "per_successful_task": {
     "model": 0.0011852866666666668,
-    "total": 13.335081814444445
+    "total": 11.668415147777779
   },
   "per_task": [
     {

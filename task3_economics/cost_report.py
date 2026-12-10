@@ -24,16 +24,28 @@ Input components are scaled per call to the billed usage.prompt_tokens. The gate
 allocated to the request prefix in this order: tools, then the messages in order (an approximation; the
 provider decides where the cached prefix ends).
 
+Definitions:
+    attempt     one run of the agent loop on a task. An attempt starts at every log entry tagged step1 (a loop
+                that calls Agent.run() again starts at step1 again).
+    completed   every attempt that ran, whatever its stop reason (submitted, context_limit, max_steps, ...).
+                Cost per completed task = cost / completed attempts.
+    successful  a task whose result passed the suite's check. Cost per successful task = cost / successes.
+
 The cost model has four terms. Each is marked measured or estimated:
     T1 model calls             measured: logged tokens x pricing.json (all models, memory backend included)
     T2 tool and infrastructure estimated: measured wall-clock time x compute_per_hour (time includes waiting
                                for the model, so this is an upper bound)
-    T3 retries / failures      measured: T1+T2 spent on attempts that did not end in a solved task (failed
+    T3 retries / failures      measured: T1+T2 spent on attempts that did not produce a success (failed
                                tasks, and earlier attempts of solved ones). Already part of T1+T2: shown, not
-                               added again.
-    T4 human verification      estimated: review_minutes_per_attempt per reviewed attempt (--review all|final)
-       and rework                         + rework_minutes_per_failed_task per failed task, x engineer_per_hour
-An attempt starts at every call tagged step1 (a loop that calls Agent.run() again starts at step1).
+                               added again. Reported with the retry amplification factor
+                               1/p = completed attempts per success (p = successes / completed attempts): the
+                               attempts needed per success if failed tasks were retried until they pass
+                               (independent attempts), and the extra T1+T2 that causes:
+                               (1/p - 1) x mean T1+T2 per attempt, per success.
+    T4 human verification      estimated: review_minutes_per_attempt for each submitted final output (one per
+       and rework              task whose last attempt ended with submit; a context_limit or max_steps stop
+                               has nothing to review) + rework_minutes_per_failed_task for each task that did
+                               not pass the check (context_limit stops included), x engineer_per_hour.
 """
 
 from __future__ import annotations
@@ -132,9 +144,9 @@ def analyse_entry(entry: dict, pricing: dict, default_model: str | None) -> dict
 
     is_call = entry.get("type") == "call"
     usage = entry.get("usage") or {}
-    prompt = usage.get("prompt_tokens") or 0 if is_call else 0
-    cached = usage.get("cached_prompt_tokens") or 0 if is_call else 0
-    output = usage.get("completion_tokens") or 0 if is_call else 0
+    prompt = (usage.get("prompt_tokens") or 0) if is_call else 0
+    cached = (usage.get("cached_prompt_tokens") or 0) if is_call else 0
+    output = (usage.get("completion_tokens") or 0) if is_call else 0
 
     # scale local estimates to the billed prompt tokens; cached tokens cover the prefix
     scale = prompt / local_total if local_total else 0.0
@@ -203,7 +215,7 @@ def sum_rows(rows: list[dict]) -> dict:
     return out
 
 
-def build_report(paths: list[str], pricing: dict, review: str) -> dict:
+def build_report(paths: list[str], pricing: dict) -> dict:
     infra = pricing["infrastructure"]
     tasks, memory_rows, memory_wall = [], [], 0.0
     runs = find_runs(paths)
@@ -230,7 +242,8 @@ def build_report(paths: list[str], pricing: dict, review: str) -> dict:
                          "retries": t["retries"]})
 
     n_tasks = len(tasks)
-    n_completed = sum(1 for t in tasks if t["stop_reason"] == "submitted")
+    n_completed = sum(t["attempts"] for t in tasks)  # every attempt that ran, context_limit stops included
+    n_submitted = sum(1 for t in tasks if t["stop_reason"] == "submitted")  # final outputs a person reviews
     n_success = sum(1 for t in tasks if t["success"])
     n_failed = n_tasks - n_success
     hour = infra["engineer_per_hour"] / 60.0
@@ -253,7 +266,20 @@ def build_report(paths: list[str], pricing: dict, review: str) -> dict:
             wasted_wall += t["wall_clock_s"] * (early / sum(durations) if sum(durations) else 0)
     t3 = wasted_model + wasted_wall / 3600.0 * infra["compute_per_hour"]
 
-    reviewed = sum(t["attempts"] for t in tasks) if review == "all" else n_tasks
+    # retry amplification: completed attempts per success, and the extra machine cost (T1 + T2) it causes
+    p = n_success / n_completed if n_completed else 0.0
+    amplification = 1 / p if p else None
+    per_attempt = (t1 + t2) / n_completed if n_completed else 0.0
+    extra_per_success = (amplification - 1) * per_attempt if amplification else None
+    retry = {"definition": "1/p = completed attempts per success, p = successes / completed attempts; extra cost "
+                           "= (1/p - 1) x mean T1+T2 per attempt, per success (attempts assumed independent)",
+             "p_success_per_attempt": p, "amplification_1_over_p": amplification,
+             "machine_cost_per_attempt": per_attempt,
+             "machine_cost_per_success": per_attempt * amplification if amplification else None,
+             "extra_cost_per_success": extra_per_success,
+             "extra_cost_total": extra_per_success * n_success if extra_per_success is not None else None}
+
+    reviewed = n_submitted
     review_cost = reviewed * infra["review_minutes_per_attempt"] * hour
     rework_cost = n_failed * infra["rework_minutes_per_failed_task"] * hour
     t4 = review_cost + rework_cost
@@ -264,8 +290,13 @@ def build_report(paths: list[str], pricing: dict, review: str) -> dict:
 
     return {
         "inputs": [str(r) for r in runs], "pricing": "pricing.json (primary); usage.cost_usd billed (check)",
-        "tasks": n_tasks, "completed_tasks": n_completed, "successful_tasks": n_success,
-        "attempts": sum(t["attempts"] for t in tasks),
+        "definitions": {"completed": "every attempt that ran, whatever its stop reason (context_limit included)",
+                        "successful": "a task whose result passed the suite's check",
+                        "reviewed": "each submitted final output (one per task whose last attempt ended with "
+                                    "submit); context_limit/max_steps stops have nothing to review",
+                        "rework": "each task that did not pass the check, context_limit stops included"},
+        "tasks": n_tasks, "completed_attempts": n_completed, "submitted_final_outputs": n_submitted,
+        "successful_tasks": n_success, "failed_tasks": n_failed,
         "models": sorted({r["model"] for r in task_rows + memory_rows if r["type"] == "call"}),
         "totals": totals, "memory_backend": memory,
         "terms": {
@@ -275,10 +306,11 @@ def build_report(paths: list[str], pricing: dict, review: str) -> dict:
                                         "how": f"measured wall clock {wall:.1f} s x compute_per_hour "
                                                f"{infra['compute_per_hour']} (upper bound: includes model latency)"},
             "T3_retries_failures": {"cost": t3, "basis": "measured", "included_in": "T1+T2 (not added again)",
-                                    "how": "T1+T2 of attempts that did not end in a solved task"},
+                                    "how": "T1+T2 of attempts that did not produce a success",
+                                    "retry_amplification": retry},
             "T4_human_verification_rework": {"cost": t4, "basis": "estimated",
                                              "review": review_cost, "rework": rework_cost,
-                                             "how": f"{reviewed} reviewed attempts ({review}) x "
+                                             "how": f"{reviewed} submitted final outputs reviewed x "
                                                     f"{infra['review_minutes_per_attempt']} min + {n_failed} failed "
                                                     f"tasks x {infra['rework_minutes_per_failed_task']} min, at "
                                                     f"${infra['engineer_per_hour']}/h"},
@@ -298,9 +330,11 @@ def money(x: float | None) -> str:
 
 def print_report(rep: dict) -> None:
     tot = rep["totals"]
-    print(f"Runs: {len(rep['inputs'])}   tasks: {rep['tasks']}   attempts: {rep['attempts']}   "
-          f"completed (submitted): {rep['completed_tasks']}   successful: {rep['successful_tasks']}   "
-          f"models: {', '.join(rep['models'])}")
+    print(f"Runs: {len(rep['inputs'])}   tasks: {rep['tasks']}   completed attempts: {rep['completed_attempts']}   "
+          f"submitted final outputs: {rep['submitted_final_outputs']}   successful: {rep['successful_tasks']}   "
+          f"failed: {rep['failed_tasks']}   models: {', '.join(rep['models'])}")
+    for name, text in rep["definitions"].items():
+        print(f"  {name:<10} = {text}")
 
     print("\nCache")
     calls = tot["calls"] or 1
@@ -342,7 +376,16 @@ def print_report(rep: dict) -> None:
         print(f"  {key:<30}{money(term['cost']):>14}  {term['basis']:<9} {term['how']}{extra}")
     print(f"  {'total (T1 + T2 + T4)':<30}{money(rep['terms']['total']):>14}")
 
-    print("\nPer task (completed = stop_reason submitted)")
+    r = rep["terms"]["T3_retries_failures"]["retry_amplification"]
+    amp = "n/a (no success)" if r["amplification_1_over_p"] is None else f"{r['amplification_1_over_p']:.3f}"
+    print("\nRetry amplification (T3)")
+    print(f"  definition: {r['definition']}")
+    print(f"  p = {r['p_success_per_attempt']:.3f}   1/p = {amp} attempts per success")
+    print(f"  T1+T2 per attempt {money(r['machine_cost_per_attempt'])}   per success "
+          f"{money(r['machine_cost_per_success'])}   extra from retries {money(r['extra_cost_per_success'])} "
+          f"per success, {money(r['extra_cost_total'])} in total")
+
+    print("\nPer task (completed = every attempt that ran; successful = passed the check)")
     for label, key in (("per completed task", "per_completed_task"), ("per successful task", "per_successful_task")):
         print(f"  {label:<22} model {money(rep[key]['model']):>12}   total {money(rep[key]['total']):>12}")
 
@@ -449,8 +492,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+", help="run directories, or folders that contain run directories")
     parser.add_argument("--pricing", type=Path, default=ROOT / "pricing.json")
-    parser.add_argument("--review", choices=["all", "final"], default="all",
-                        help="which attempts a person reviews (T4): every attempt, or only the final one per task")
     parser.add_argument("--json", type=Path, help="also write the full report as JSON")
     parser.add_argument("--timeline", nargs="?", const="longest", metavar="TASK_ID",
                         help="per-step token components of one task (default: the longest trajectory)")
@@ -479,7 +520,7 @@ def main() -> None:
     if args.csv or args.plot:
         sys.exit("--csv and --plot need --timeline")
 
-    report = build_report(args.paths, pricing, args.review)
+    report = build_report(args.paths, pricing)
     print_report(report)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
