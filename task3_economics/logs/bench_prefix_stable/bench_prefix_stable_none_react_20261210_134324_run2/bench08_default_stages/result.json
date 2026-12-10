@@ -1,0 +1,29 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the default pipeline setup in `src/lumen/core/pipeline.py`: it now reads the configured `pipeline.default_stages` key and imports `lumen.transforms` so configured stage names are registered before lookup. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean), and the integration tests passed (2 passed).",
+  "wall_clock_s": 25.66,
+  "peak_context_tokens": 8614,
+  "prompt_tokens": 68893,
+  "completion_tokens": 1709,
+  "cached_prompt_tokens": 59538,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 25,
+  "tool_errors": 1,
+  "policy_stats": {
+    "policy": "prefix_stable",
+    "requests": 11,
+    "prefix_breaks": 0,
+    "first_break_at": []
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.10s\n"
+  },
+  "success": true
+}

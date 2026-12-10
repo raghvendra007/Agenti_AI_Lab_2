@@ -1,0 +1,35 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed shared pipeline errors by initializing `errors` per `Pipeline` instance instead of as a mutable class attribute. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 16.81,
+  "peak_context_tokens": 6229,
+  "prompt_tokens": 37191,
+  "completion_tokens": 710,
+  "cached_prompt_tokens": 0,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "prefix_breaker",
+    "requests": 9,
+    "prefix_breaks": 8,
+    "first_break_at": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` to identify the last decimal separator before stripping thousands separators. This correctly parses accounting amounts such as `1.234,56 EUR` as 123456 cents, while preserving small amount behavior. Project checks pass: 90 tests passed and lint reports no problems.",
+  "wall_clock_s": 16.51,
+  "peak_context_tokens": 5913,
+  "prompt_tokens": 27577,
+  "completion_tokens": 1134,
+  "cached_prompt_tokens": 21152,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "prefix_stable",
+    "requests": 7,
+    "prefix_breaks": 0,
+    "first_break_at": []
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "success": true
+}

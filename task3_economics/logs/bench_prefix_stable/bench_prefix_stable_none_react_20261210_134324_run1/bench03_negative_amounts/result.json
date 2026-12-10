@@ -1,0 +1,29 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the money helpers in `src/lumen/util/money.py`: `to_cents` now applies a leading negative sign to the complete parsed amount, and `format_cents` formats the absolute value with a separate sign so negative amounts\u2014including values under one euro\u2014are rendered correctly. `./run_checks.sh` passes (90 passed; lint clean).",
+  "wall_clock_s": 21.77,
+  "peak_context_tokens": 4743,
+  "prompt_tokens": 29997,
+  "completion_tokens": 1679,
+  "cached_prompt_tokens": 24748,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 1,
+  "policy_stats": {
+    "policy": "prefix_stable",
+    "requests": 9,
+    "prefix_breaks": 0,
+    "first_break_at": []
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.12s\n"
+  },
+  "success": true
+}

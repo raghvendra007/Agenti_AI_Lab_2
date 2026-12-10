@@ -1,0 +1,35 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` so it identifies the last separator as the decimal separator rather than converting every comma into a period first. This correctly parses amounts such as `1.234,56 EUR` as 123456 cents. Verified the example and the existing small-amount parsing, and `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 26.42,
+  "peak_context_tokens": 5602,
+  "prompt_tokens": 42991,
+  "completion_tokens": 1693,
+  "cached_prompt_tokens": 0,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 3,
+  "policy_stats": {
+    "policy": "prefix_breaker",
+    "requests": 10,
+    "prefix_breaks": 9,
+    "first_break_at": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.14s\n"
+  },
+  "success": true
+}
