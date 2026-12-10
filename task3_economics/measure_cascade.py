@@ -13,7 +13,11 @@ it. For a task that was not escalated, the stage-1 result is the final result, a
     missed      not escalated, and the cheap result failed (the signal let a failure through)
 
 Writes <task>/stage1_check.json next to result.json (so it travels with the logs) and one CSV row per task run.
-Run it on the run directories under runs/ (the workspaces are not copied into the submitted logs).
+Run it on the run directories under runs/ (the workspaces are not copied into the submitted logs). On a copied
+log folder without workspaces it reuses the stage1_check.json measured earlier, so the CSV can be rebuilt from
+the logs alone:
+
+    python task3_economics/measure_cascade.py task3_economics/logs/bench_cascade/* --csv ...
 """
 
 from __future__ import annotations
@@ -44,8 +48,14 @@ def main() -> None:
             if not info:
                 continue
             task_id = result["task_id"]
-            if info["escalated"]:
-                stage1_ws = run / f"workspace_stage1_{task_id}"
+            stored = result_path.parent / "stage1_check.json"
+            stage1_ws = run / f"workspace_stage1_{task_id}"
+            if info["escalated"] and not stage1_ws.is_dir():
+                if not stored.is_file():
+                    raise SystemExit(f"{run.name}/{task_id}: no stage-1 workspace and no stage1_check.json")
+                measured = json.loads(stored.read_text(encoding="utf-8"))  # measured earlier, from the workspace
+                stage1_success = bool(measured["stage1_success"])
+            elif info["escalated"]:
                 check = checks.check_bench(tasks[task_id], stage1_ws)
                 stage1_success = bool(check["success"])
                 measured = {"stage1_success": stage1_success, "hidden_ok": check["hidden_ok"],
@@ -53,8 +63,9 @@ def main() -> None:
             else:
                 stage1_success = bool(result["success"])
                 measured = {"stage1_success": stage1_success, "same_as_final": True}
-            measured["measured_with"] = "hidden check + project tests, after the run (not seen by the cascade)"
-            (result_path.parent / "stage1_check.json").write_text(json.dumps(measured, indent=2), encoding="utf-8")
+            if "measured_with" not in measured:
+                measured["measured_with"] = "hidden check + project tests, after the run (not seen by the cascade)"
+                stored.write_text(json.dumps(measured, indent=2), encoding="utf-8")
             escalated = info["escalated"]
             rows.append({"run": run.name, "task_id": task_id, "feedback": tasks[task_id]["feedback"],
                          "escalated": escalated, "signals": "+".join(info["signals"]),
