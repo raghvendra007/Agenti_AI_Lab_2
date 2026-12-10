@@ -1,0 +1,269 @@
+{
+  "inputs": [
+    "/home/sayemah/Agenti_AI_Lab_2/task3_economics/logs/explore_p0"
+  ],
+  "pricing": "pricing.json (primary); usage.cost_usd billed (check)",
+  "tasks": 7,
+  "completed_tasks": 6,
+  "successful_tasks": 6,
+  "attempts": 7,
+  "models": [
+    "openai.gpt-6-luna"
+  ],
+  "totals": {
+    "calls": 33,
+    "refused": 1,
+    "replayed_local_cache": 0,
+    "gateway_cache_hits": 0,
+    "prompt_tokens": 94449,
+    "cached_prompt_tokens": 56947,
+    "completion_tokens": 3709,
+    "calls_with_cached_prefix": 19,
+    "cost_pricing": 0.00711172,
+    "components": {
+      "tools": {
+        "tokens": 23442.340767135098,
+        "cached_tokens": 14862.068233490503,
+        "cost": 0.0012211547490404793
+      },
+      "system": {
+        "tokens": 3596.11455828024,
+        "cached_tokens": 2279.8789793013116,
+        "cost": 0.00018732823716537917
+      },
+      "task": {
+        "tokens": 1783.9703901159921,
+        "cached_tokens": 1130.175831918321,
+        "cost": 9.30260780938921e-05
+      },
+      "memory": {
+        "tokens": 0.0,
+        "cached_tokens": 0.0,
+        "cost": 0.0
+      },
+      "history": {
+        "tokens": 1839.3731050948172,
+        "cached_tokens": 1108.4591383919044,
+        "cost": 0.00010244883722178316
+      },
+      "observations": {
+        "tokens": 63787.20117937386,
+        "cached_tokens": 37566.41781689796,
+        "cost": 0.0036532620984784663
+      },
+      "output": {
+        "tokens": 3709,
+        "cached_tokens": 0,
+        "cost": 0.0018544999999999998
+      }
+    },
+    "billed_check": {
+      "fresh_calls": 33,
+      "calls_without_cost_usd": 0,
+      "cost_usd_billed": 0.00699702,
+      "cost_pricing_same_calls": 0.00711172
+    }
+  },
+  "memory_backend": {
+    "calls": 0,
+    "refused": 0,
+    "replayed_local_cache": 0,
+    "gateway_cache_hits": 0,
+    "prompt_tokens": 0,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 0,
+    "calls_with_cached_prefix": 0,
+    "cost_pricing": 0,
+    "components": {
+      "tools": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "system": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "task": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "memory": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "history": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "observations": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      },
+      "output": {
+        "tokens": 0,
+        "cached_tokens": 0,
+        "cost": 0
+      }
+    },
+    "billed_check": {
+      "fresh_calls": 0,
+      "calls_without_cost_usd": 0,
+      "cost_usd_billed": 0,
+      "cost_pricing_same_calls": 0
+    }
+  },
+  "terms": {
+    "T1_model_calls": {
+      "cost": 0.00711172,
+      "basis": "measured",
+      "how": "logged tokens x pricing.json, agent and memory-backend calls"
+    },
+    "T2_tools_infrastructure": {
+      "cost": 0.003379166666666666,
+      "basis": "estimated",
+      "how": "measured wall clock 81.1 s x compute_per_hour 0.15 (upper bound: includes model latency)"
+    },
+    "T3_retries_failures": {
+      "cost": 0.003033996666666667,
+      "basis": "measured",
+      "included_in": "T1+T2 (not added again)",
+      "how": "T1+T2 of attempts that did not end in a solved task"
+    },
+    "T4_human_verification_rework": {
+      "cost": 80.0,
+      "basis": "estimated",
+      "review": 70.0,
+      "rework": 10.0,
+      "how": "7 reviewed attempts (all) x 10 min + 1 failed tasks x 10 min, at $60.0/h"
+    },
+    "total": 80.01049088666667
+  },
+  "per_completed_task": {
+    "model": 0.0011852866666666668,
+    "total": 13.335081814444445
+  },
+  "per_successful_task": {
+    "model": 0.0011852866666666668,
+    "total": 13.335081814444445
+  },
+  "per_task": [
+    {
+      "run": "explore_p0",
+      "task_id": "explore_closed_todos",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 4,
+      "attempts": 1,
+      "calls": 4,
+      "prompt_tokens": 7470,
+      "cached_prompt_tokens": 4183,
+      "completion_tokens": 141,
+      "cost_pricing": 0.0005232049999999999,
+      "cost_billed": 0.00050703,
+      "wall_clock_s": 5.94,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_dead_config",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 5,
+      "attempts": 1,
+      "calls": 5,
+      "prompt_tokens": 12517,
+      "cached_prompt_tokens": 7310,
+      "completion_tokens": 356,
+      "cost_pricing": 0.0009019750000000001,
+      "cost_billed": 0.0008855499999999999,
+      "wall_clock_s": 11.11,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_deprecated_api",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 4,
+      "attempts": 1,
+      "calls": 4,
+      "prompt_tokens": 9034,
+      "cached_prompt_tokens": 4097,
+      "completion_tokens": 334,
+      "cost_pricing": 0.0008250949999999999,
+      "cost_billed": 0.0008086199999999999,
+      "wall_clock_s": 9.28,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_legacy_untested",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 4,
+      "attempts": 1,
+      "calls": 4,
+      "prompt_tokens": 5470,
+      "cached_prompt_tokens": 2810,
+      "completion_tokens": 272,
+      "cost_pricing": 0.0004965999999999999,
+      "cost_billed": 0.000480075,
+      "wall_clock_s": 9.78,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_name_mismatch",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 4,
+      "attempts": 1,
+      "calls": 4,
+      "prompt_tokens": 11639,
+      "cached_prompt_tokens": 5900,
+      "completion_tokens": 288,
+      "cost_pricing": 0.0009203749999999999,
+      "cost_billed": 0.0009042999999999999,
+      "wall_clock_s": 10.83,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_unused_stages",
+      "success": false,
+      "stop_reason": "context_limit",
+      "steps": 8,
+      "attempts": 1,
+      "calls": 7,
+      "prompt_tokens": 31042,
+      "cached_prompt_tokens": 22858,
+      "completion_tokens": 1649,
+      "cost_pricing": 0.00207608,
+      "cost_billed": 0.002059605,
+      "wall_clock_s": 22.99,
+      "retries": 0
+    },
+    {
+      "run": "explore_p0",
+      "task_id": "explore_wrong_docstrings",
+      "success": true,
+      "stop_reason": "submitted",
+      "steps": 5,
+      "attempts": 1,
+      "calls": 5,
+      "prompt_tokens": 17277,
+      "cached_prompt_tokens": 9789,
+      "completion_tokens": 669,
+      "cost_pricing": 0.0013683900000000004,
+      "cost_billed": 0.00135184,
+      "wall_clock_s": 11.17,
+      "retries": 0
+    }
+  ]
+}
