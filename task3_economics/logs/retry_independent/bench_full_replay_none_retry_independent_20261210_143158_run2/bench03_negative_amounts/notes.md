@@ -1,0 +1,1 @@
+Fixed issue with handling negative amounts (refunds) in the money helpers. Verified that the project checks (pytest) passed successfully.

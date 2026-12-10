@@ -1,0 +1,1 @@
+Fixed the issue where a clean pipeline run reports errors from other runs by ensuring the errors list is an instance variable defined in the __init__ method of the Pipeline class. Verified that all tests pass successfully.

@@ -1,0 +1,81 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 53,
+  "stop_reason": "token_budget",
+  "submitted": null,
+  "wall_clock_s": 152.66,
+  "peak_context_tokens": 31109,
+  "prompt_tokens": 839020,
+  "completion_tokens": 2605,
+  "cached_prompt_tokens": 778368,
+  "calls": 51,
+  "cache_hits": 0,
+  "tool_calls": 51,
+  "tool_errors": 6,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "t__.py:3: in <module>\n    from lumen.core.pipeline import Pipeline\nE     File \"/home/sayemah/Agenti_AI_Lab_2/runs/bench_full_replay_none_retry_sequential_20261210_143158_run2/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 36\nE       self.errors.append(f\"{type(stage).__name__}: {exc}\") # Append encountered error\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s\n"
+  },
+  "retry": {
+    "variant": "sequential",
+    "max_attempts": 3,
+    "attempts_used": 3,
+    "success_attempt": null,
+    "submitted_attempts": 1,
+    "per_attempt": [
+      {
+        "attempt": 1,
+        "stop_reason": "submitted",
+        "steps": 8,
+        "submitted": true,
+        "prompt_tokens": 21333,
+        "cached_prompt_tokens": 16256,
+        "completion_tokens": 373,
+        "calls": 8,
+        "peak_context_tokens": 4632,
+        "wall_clock_s": 20.49,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "context_at_start": 1091
+      },
+      {
+        "attempt": 2,
+        "stop_reason": "token_budget",
+        "steps": 29,
+        "submitted": false,
+        "prompt_tokens": 406458,
+        "cached_prompt_tokens": 386304,
+        "completion_tokens": 1270,
+        "calls": 28,
+        "peak_context_tokens": 23827,
+        "wall_clock_s": 90.71,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 4682
+      },
+      {
+        "attempt": 3,
+        "stop_reason": "token_budget",
+        "steps": 16,
+        "submitted": false,
+        "prompt_tokens": 411229,
+        "cached_prompt_tokens": 375808,
+        "completion_tokens": 962,
+        "calls": 15,
+        "peak_context_tokens": 31109,
+        "wall_clock_s": 41.46,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 23929
+      }
+    ]
+  },
+  "success": false
+}

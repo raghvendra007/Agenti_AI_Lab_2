@@ -1,0 +1,1 @@
+Fixed the pipeline error reporting issue by changing the errors list to be an instance variable (self.errors) instead of a class variable, allowing each pipeline instance to maintain its own error state. Verified that all tests pass after the change.

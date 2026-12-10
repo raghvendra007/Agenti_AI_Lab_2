@@ -1,0 +1,1 @@
+Reverted the previous change in the `to_cents` function in `src/lumen/util/money.py`. The updated code now correctly handles both positive and negative amounts when parsing currency strings, and runs successfully without any errors. All tests passed afterwards.

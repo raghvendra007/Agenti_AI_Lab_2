@@ -1,0 +1,1 @@
+Errors in 'src/lumen/core/pipeline.py' are due to incorrect syntax for variable annotations. Need to fix the formatting.

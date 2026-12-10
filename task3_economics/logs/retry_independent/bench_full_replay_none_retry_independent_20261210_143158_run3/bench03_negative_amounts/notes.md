@@ -1,0 +1,1 @@
+Fixed issue with negative amounts (refunds) in 'clip_max_amount.py' and 'clip_min_amount.py'. Modified the logic to allow negative amounts to pass through without alteration, which resolves the incorrect handling of refunds. All tests passed successfully after the changes.

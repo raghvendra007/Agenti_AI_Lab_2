@@ -1,0 +1,81 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 75,
+  "stop_reason": "token_budget",
+  "submitted": null,
+  "wall_clock_s": 215.06,
+  "peak_context_tokens": 29289,
+  "prompt_tokens": 969163,
+  "completion_tokens": 3923,
+  "cached_prompt_tokens": 936960,
+  "calls": 73,
+  "cache_hits": 0,
+  "tool_calls": 82,
+  "tool_errors": 31,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "Lab_2/runs/bench_full_replay_none_retry_sequential_20261210_143158_run1/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 15\nE       13.1 |         13.2 |     self.current_run_errors: list[str] = []  # Holds current stage errors from the pipeline run\nE       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   SyntaxError: illegal target for annotation\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s\n"
+  },
+  "retry": {
+    "variant": "sequential",
+    "max_attempts": 3,
+    "attempts_used": 3,
+    "success_attempt": null,
+    "submitted_attempts": 0,
+    "per_attempt": [
+      {
+        "attempt": 1,
+        "stop_reason": "max_steps",
+        "steps": 30,
+        "submitted": false,
+        "prompt_tokens": 148861,
+        "cached_prompt_tokens": 137728,
+        "completion_tokens": 1582,
+        "calls": 30,
+        "peak_context_tokens": 9670,
+        "wall_clock_s": 63.0,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 1091
+      },
+      {
+        "attempt": 2,
+        "stop_reason": "token_budget",
+        "steps": 27,
+        "submitted": false,
+        "prompt_tokens": 401872,
+        "cached_prompt_tokens": 391424,
+        "completion_tokens": 1429,
+        "calls": 26,
+        "peak_context_tokens": 19038,
+        "wall_clock_s": 91.27,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 9769
+      },
+      {
+        "attempt": 3,
+        "stop_reason": "token_budget",
+        "steps": 18,
+        "submitted": false,
+        "prompt_tokens": 418430,
+        "cached_prompt_tokens": 407808,
+        "completion_tokens": 912,
+        "calls": 17,
+        "peak_context_tokens": 29289,
+        "wall_clock_s": 60.79,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 19126
+      }
+    ]
+  },
+  "success": false
+}
