@@ -69,6 +69,9 @@ and `bench_mini_alone_<stamp>.json`, which are copied runner output, not compute
 | `retry.csv`, `retry_attempts.csv` | `retry_sequential`, `retry_independent` (3 × 4 each) | pass@k, success attempt, tokens, costs, context growth |
 | `../recommendation.md` | `levers.csv`, `retry.csv`, `cascade_escalations.csv`, both cost reports | every figure there is copied from these files |
 
+Needed/unneeded/missed in `cascade_escalations.csv` (and `escalations_needed`/`_unneeded`/`missed_failures` in
+`levers.csv`) come from `stage1_check.json`: the hidden-check result on gpt-4o-mini's stage-1 workspace, recorded
+by `measure_cascade.py` right after the cascade runs and never seen by the cascade.
 `measure_cascade.py` on the copied logs (no workspaces) reuses the stored `stage1_check.json`; on `runs/` with the
 workspaces it would run the hidden check again.
 
