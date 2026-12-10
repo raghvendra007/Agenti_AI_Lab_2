@@ -1,0 +1,42 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 41,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline()` defaults in `src/lumen/core/pipeline.py`: it now reads the configured `pipeline.default_stages` key and imports `lumen.transforms` so those stages are registered before lookup. Explicitly supplied stages (including an empty list) remain unchanged.\n\nVerification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean), and the integration tests passed (2 passed).",
+  "wall_clock_s": 87.04,
+  "peak_context_tokens": 10127,
+  "prompt_tokens": 209877,
+  "completion_tokens": 3153,
+  "cached_prompt_tokens": 189879,
+  "calls": 41,
+  "cache_hits": 0,
+  "tool_calls": 56,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.10s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "no_submit",
+      "repro_red"
+    ],
+    "stage1_steps": 30,
+    "stage1_stop_reason": "max_steps",
+    "changed_files": [
+      "src/lumen/core/pipeline.py"
+    ],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 1,
+    "repro_output_fixed": "scade_20261210_135816_run2/workspace_bench08_default_stages/src/lumen/core/registry.py\", line 29, in get_stage\n    raise KeyError(f\"unknown stage {name!r}\")\nKeyError: \"unknown stage 'clip_min_score'\"\n",
+    "stage2_steps": 11
+  },
+  "success": true
+}

@@ -3,7 +3,9 @@
     python task3_economics/levers.py --out task3_economics/results/levers.csv \
         baseline=task3_economics/logs/bench_luna_baseline,task3_economics/logs/bench_luna_baseline_run2 \
         prefix_stable=task3_economics/logs/bench_prefix_stable \
-        prefix_breaker=task3_economics/logs/bench_prefix_breaker
+        prefix_breaker=task3_economics/logs/bench_prefix_breaker \
+        mini_alone=task3_economics/logs/bench_mini_alone \
+        cascade=task3_economics/logs/bench_cascade
 
 Each argument is NAME=PATH[,PATH...]; a path is a run directory or a folder containing run directories.
 Costs come from cost_report.build_report (pricing.json primary, billed cost_usd alongside). Definitions as in
@@ -50,7 +52,31 @@ def variant_row(name: str, paths: list[str], pricing: dict) -> dict:
         "mean_call_latency_s": round(statistics.mean(durations), 3) if durations else "",
         "median_call_latency_s": round(statistics.median(durations), 3) if durations else "",
         "mean_steps": round(statistics.mean(a["steps"] for _, a in tasks), 2),
+        "models": "+".join(rep["models"]),
+        **cascade_columns(tasks),
     }
+
+
+def cascade_columns(tasks: list) -> dict:
+    """Escalations of a cascade (result.json "cascade"), and whether they were needed according to
+    measure_cascade.py (<task>/stage1_check.json, measured with the hidden check after the run)."""
+    infos = [(t, t["result"].get("cascade")) for t, _ in tasks]
+    if not any(info for _, info in infos):
+        return {}
+    escalated = [(t, info) for t, info in infos if info and info.get("escalated")]
+    measured = {}
+    for t, info in infos:
+        path = t["dir"] / "stage1_check.json"
+        if info and path.is_file():
+            measured[t["dir"]] = json.loads(path.read_text(encoding="utf-8"))["stage1_success"]
+    out = {"escalations": len(escalated)}
+    if len(measured) == sum(1 for _, info in infos if info):
+        out["escalations_needed"] = sum(1 for t, _ in escalated if not measured[t["dir"]])
+        out["escalations_unneeded"] = sum(1 for t, _ in escalated if measured[t["dir"]])
+        out["missed_failures"] = sum(1 for t, info in infos if info and not info.get("escalated")
+                                     and not measured[t["dir"]])
+        out["stage1_success_rate"] = round(sum(measured.values()) / len(measured), 3)
+    return out
 
 
 def main() -> None:

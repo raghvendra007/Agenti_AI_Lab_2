@@ -1,0 +1,40 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 15,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed date parsing in parse_loose function to correctly interpret German date format (DD.MM.YYYY) by swapping day and month arguments in date constructor."
+  ],
+  "wall_clock_s": 27.5,
+  "peak_context_tokens": 5224,
+  "prompt_tokens": 42928,
+  "completion_tokens": 941,
+  "cached_prompt_tokens": 36992,
+  "calls": 15,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": false,
+    "signals": [],
+    "stage1_steps": 15,
+    "stage1_stop_reason": "submitted",
+    "changed_files": [
+      "src/lumen/util/dates.py"
+    ],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 0,
+    "repro_output_fixed": "replay_none_cascade_20261210_135816_run2/workspace_bench07_parse_loose/repro_check.py:17: DeprecationWarning: parse_loose is deprecated and will be removed in 4.0\n  result = parse_loose('25.12.2026')\n"
+  },
+  "success": true
+}

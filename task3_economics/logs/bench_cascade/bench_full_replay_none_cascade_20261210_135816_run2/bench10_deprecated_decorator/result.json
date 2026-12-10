@@ -1,0 +1,48 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 28,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the deprecated decorator in `src/lumen/util/deprecation.py` to return the wrapped function\u2019s result instead of discarding it. This restores the legacy helper outputs used by affected transforms. Verified with `./run_checks.sh`: 90 passed, 2 deselected, lint clean.",
+  "wall_clock_s": 71.63,
+  "peak_context_tokens": 10870,
+  "prompt_tokens": 152427,
+  "completion_tokens": 2994,
+  "cached_prompt_tokens": 133493,
+  "calls": 28,
+  "cache_hits": 0,
+  "tool_calls": 44,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "repro_not_red"
+    ],
+    "stage1_steps": 21,
+    "stage1_stop_reason": "submitted",
+    "changed_files": [
+      "src/lumen/transforms/clip_max_amount.py",
+      "src/lumen/transforms/clip_max_price.py",
+      "src/lumen/transforms/clip_max_score.py",
+      "src/lumen/transforms/clip_max_weight.py",
+      "src/lumen/transforms/clip_min_amount.py",
+      "src/lumen/transforms/default_fill_amount.py",
+      "src/lumen/transforms/drop_field_amount.py",
+      "src/lumen/transforms/filter_eq_amount.py"
+    ],
+    "repro_exit_original": 0,
+    "repro_exit_fixed": 0,
+    "repro_output_fixed": "",
+    "stage2_steps": 7
+  },
+  "success": true
+}

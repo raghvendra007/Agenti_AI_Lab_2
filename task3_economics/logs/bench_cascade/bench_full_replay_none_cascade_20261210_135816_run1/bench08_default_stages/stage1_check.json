@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": true,
+  "detail": "scale_value'\nE         Use -v to get more diff\n\ntests/hidden/test_bench08_default_stages.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench08_default_stages.py::test_default_stages_are_used\n1 failed, 1 passed in 0.06s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

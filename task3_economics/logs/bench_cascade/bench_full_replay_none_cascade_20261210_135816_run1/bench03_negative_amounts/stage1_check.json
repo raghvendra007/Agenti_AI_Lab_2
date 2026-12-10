@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": true,
+  "detail": "============\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.02s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

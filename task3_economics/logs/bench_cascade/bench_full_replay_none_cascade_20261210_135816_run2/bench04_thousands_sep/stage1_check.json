@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": false,
+  "detail": "'\n\nsrc/lumen/util/money.py:19: ValueError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_thousands_separators\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_simple_amounts_still_work\n2 failed in 0.02s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

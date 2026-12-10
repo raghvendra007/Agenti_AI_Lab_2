@@ -1,0 +1,41 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 37,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to pass the parsed German date components to `date` in month-day order. `./run_checks.sh` passes: 90 passed, 2 deselected, and lint reports no problems.",
+  "wall_clock_s": 81.01,
+  "peak_context_tokens": 5540,
+  "prompt_tokens": 121495,
+  "completion_tokens": 1938,
+  "cached_prompt_tokens": 110070,
+  "calls": 37,
+  "cache_hits": 0,
+  "tool_calls": 41,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "no_submit",
+      "no_src_change",
+      "repro_red"
+    ],
+    "stage1_steps": 30,
+    "stage1_stop_reason": "max_steps",
+    "changed_files": [],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 1,
+    "repro_output_fixed": "_replay_none_cascade_20261210_135816_run1/workspace_bench07_parse_loose/repro_check.py:9: DeprecationWarning: parse_loose is deprecated and will be removed in 4.0\n  result = parse_loose('25.12.2026')\n",
+    "stage2_steps": 7
+  },
+  "success": true
+}

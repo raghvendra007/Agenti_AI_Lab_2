@@ -1,0 +1,1 @@
+Fixed the `to_str` function in `src/lumen/util/text.py` to return an empty string for None input instead of 'None'. Created a reproduction script `repro_check.py` that confirmed the bug and verified the fix. All tests passed after the fix.

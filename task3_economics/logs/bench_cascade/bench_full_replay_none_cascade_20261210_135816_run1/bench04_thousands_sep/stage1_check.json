@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": false,
+  "detail": "l amounts are integer cents.\"\"\"\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench04_thousands_sep.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

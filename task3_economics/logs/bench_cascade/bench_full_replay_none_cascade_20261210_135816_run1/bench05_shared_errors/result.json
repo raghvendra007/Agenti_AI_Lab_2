@@ -1,0 +1,43 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 37,
+  "stop_reason": "submitted",
+  "submitted": "Fixed shared pipeline errors by moving `errors` from a class attribute to a per-instance list initialized in `Pipeline.__init__`. This prevents one pipeline's failures from appearing in other pipelines' reports. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 80.3,
+  "peak_context_tokens": 9516,
+  "prompt_tokens": 190517,
+  "completion_tokens": 1868,
+  "cached_prompt_tokens": 163852,
+  "calls": 37,
+  "cache_hits": 0,
+  "tool_calls": 45,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "no_submit",
+      "no_src_change",
+      "repro_red"
+    ],
+    "stage1_steps": 30,
+    "stage1_stop_reason": "max_steps",
+    "changed_files": [
+      "project.toml"
+    ],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 1,
+    "repro_output_fixed": "ascade_20261210_135816_run1/workspace_bench05_shared_errors/src/lumen/core/registry.py\", line 29, in get_stage\n    raise KeyError(f\"unknown stage {name!r}\")\nKeyError: \"unknown stage 'clip_max_score'\"\n",
+    "stage2_steps": 7
+  },
+  "success": true
+}

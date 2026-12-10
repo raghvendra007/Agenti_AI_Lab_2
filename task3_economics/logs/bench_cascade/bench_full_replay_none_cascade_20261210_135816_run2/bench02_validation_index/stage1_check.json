@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": false,
+  "detail": "ing a'\nE         Use -v to get more diff\n\ntests/hidden/test_bench02_validation_index.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench02_validation_index.py::test_error_message_uses_zero_based_index\n1 failed in 0.01s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}
