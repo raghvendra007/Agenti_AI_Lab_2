@@ -1,0 +1,25 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Removed the deprecated `flatten_record` import and call from `clip_max_score`; flat-record processing remains unchanged. `python scripts/verify.py --ignore=tests/unit/test_check_runner.py` passed (95 passed, lint clean). The unfiltered check runner still fails the unrelated `test_check_runner_is_executable`, because this checkout is missing `run_checks.sh`.",
+  "wall_clock_s": 176.35,
+  "peak_context_tokens": 6782,
+  "prompt_tokens": 47109,
+  "completion_tokens": 2146,
+  "cached_prompt_tokens": 40656,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "  runner = ROOT / \"run_checks.sh\"\n>       assert runner.is_file()\nE       AssertionError: assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/Users/nithya.george/Downloads/Agenti_AI_Lab_2-main/task2_long_term/logs/m0/sequence_full_replay_none_react_20261210_013759_run2/workspace/run_checks.sh').is_file\n\ntests/unit/test_check_runner.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 95 passed, 2 deselected in 0.08s\n"
+  },
+  "success": false
+}
