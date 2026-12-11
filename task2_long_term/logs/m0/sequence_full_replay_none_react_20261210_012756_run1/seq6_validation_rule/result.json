@@ -1,0 +1,25 @@
+{
+  "task_id": "seq6_validation_rule",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Added `numeric_fields(record, fields)` in `src/lumen/validation/rules.py`. It returns requested field names whose values are not integers or floats, including missing fields; booleans are excluded despite being an `int` subclass. Added unit coverage and verified `./run_checks.sh` passes (96 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 22.05,
+  "peak_context_tokens": 4552,
+  "prompt_tokens": 28862,
+  "completion_tokens": 1500,
+  "cached_prompt_tokens": 23806,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}
