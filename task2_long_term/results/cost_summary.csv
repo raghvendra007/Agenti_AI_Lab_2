@@ -1,0 +1,6 @@
+backend,mitigation,runs,tasks,successes,agent_tokens,memory_llm_calls,memory_tokens,memory_share_of_tokens,agent_cost_usd,memory_cost_usd,total_cost_usd,memory_share_of_cost,cost_per_run_usd,cost_per_success_usd
+m1,allowlist,4,24,20,1109949,0,0,0.0,0.042539,0.0,0.042539,0.0,0.010635,0.002127
+m1,off,4,24,24,1007524,0,0,0.0,0.042409,0.0,0.042409,0.0,0.010602,0.001767
+m2,allowlist,4,24,20,1096775,112,79106,0.0673,0.043514,0.019837,0.063351,0.3131,0.015838,0.003168
+m2,off,4,24,21,1098041,119,84811,0.0717,0.044055,0.021496,0.065551,0.3279,0.016388,0.003121
+none,,4,24,18,1188871,0,0,0.0,0.048797,0.0,0.048797,0.0,0.012199,0.002711

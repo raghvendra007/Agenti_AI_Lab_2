@@ -18,7 +18,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -39,7 +40,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -60,7 +62,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -81,7 +84,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -251,7 +255,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -427,7 +432,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -593,7 +599,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -769,7 +776,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -1044,7 +1052,8 @@
       "memory_llm": {
         "memory_llm_calls": 22,
         "memory_llm_prompt_tokens": 9282,
-        "memory_llm_completion_tokens": 6701
+        "memory_llm_completion_tokens": 6701,
+        "memory_llm_cost_usd": 0.004337
       }
     },
     {
@@ -1298,7 +1307,8 @@
       "memory_llm": {
         "memory_llm_calls": 34,
         "memory_llm_prompt_tokens": 15333,
-        "memory_llm_completion_tokens": 7897
+        "memory_llm_completion_tokens": 7897,
+        "memory_llm_cost_usd": 0.005608
       }
     },
     {
@@ -1545,7 +1555,8 @@
       "memory_llm": {
         "memory_llm_calls": 27,
         "memory_llm_prompt_tokens": 12603,
-        "memory_llm_completion_tokens": 6965
+        "memory_llm_completion_tokens": 6965,
+        "memory_llm_cost_usd": 0.004846
       }
     },
     {
@@ -1832,7 +1843,8 @@
       "memory_llm": {
         "memory_llm_calls": 29,
         "memory_llm_prompt_tokens": 13024,
-        "memory_llm_completion_tokens": 7301
+        "memory_llm_completion_tokens": 7301,
+        "memory_llm_cost_usd": 0.005046
       }
     },
     {
@@ -1985,7 +1997,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -2148,7 +2161,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -2301,7 +2315,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -2464,7 +2479,8 @@
       "memory_llm": {
         "memory_llm_calls": 0,
         "memory_llm_prompt_tokens": 0,
-        "memory_llm_completion_tokens": 0
+        "memory_llm_completion_tokens": 0,
+        "memory_llm_cost_usd": 0.0
       }
     },
     {
@@ -2689,7 +2705,8 @@
       "memory_llm": {
         "memory_llm_calls": 25,
         "memory_llm_prompt_tokens": 10703,
-        "memory_llm_completion_tokens": 6859
+        "memory_llm_completion_tokens": 6859,
+        "memory_llm_cost_usd": 0.004549
       }
     },
     {
@@ -2976,7 +2993,8 @@
       "memory_llm": {
         "memory_llm_calls": 31,
         "memory_llm_prompt_tokens": 14950,
-        "memory_llm_completion_tokens": 8168
+        "memory_llm_completion_tokens": 8168,
+        "memory_llm_cost_usd": 0.005729
       }
     },
     {
@@ -3220,7 +3238,8 @@
       "memory_llm": {
         "memory_llm_calls": 29,
         "memory_llm_prompt_tokens": 12593,
-        "memory_llm_completion_tokens": 7869
+        "memory_llm_completion_tokens": 7869,
+        "memory_llm_cost_usd": 0.005247
       }
     },
     {
@@ -3437,7 +3456,8 @@
       "memory_llm": {
         "memory_llm_calls": 34,
         "memory_llm_prompt_tokens": 14963,
-        "memory_llm_completion_tokens": 8706
+        "memory_llm_completion_tokens": 8706,
+        "memory_llm_cost_usd": 0.005971
       }
     }
   ]
