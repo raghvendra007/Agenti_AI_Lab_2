@@ -84,15 +84,23 @@ def first_model(llm_path: Path) -> str:
 
 def memory_llm_tokens(path: Path) -> dict:
     prompt = completion = calls = 0
+    cost = 0.0
     for row in load_jsonl(path):
         if row.get("type") != "call":
             continue
         usage = row.get("usage") or {}
         prompt += int(usage.get("prompt_tokens") or 0)
         completion += int(usage.get("completion_tokens") or 0)
+        cost += float(usage.get("cost_usd") or 0)
         calls += 1
     return {"memory_llm_calls": calls, "memory_llm_prompt_tokens": prompt,
-            "memory_llm_completion_tokens": completion}
+            "memory_llm_completion_tokens": completion, "memory_llm_cost_usd": round(cost, 6)}
+
+
+def agent_cost(llm_path: Path) -> float:
+    """Billed cost of the agent's own calls in one task (usage.cost_usd, as the gateway billed it)."""
+    return sum(float((row.get("usage") or {}).get("cost_usd") or 0)
+               for row in load_jsonl(llm_path) if row.get("type") == "call")
 
 
 def run_index(path: Path) -> str:
@@ -132,6 +140,7 @@ def collect(run: Path) -> list[dict]:
             "injected_tokens": injected,
             "memory_fraction_of_peak": round(injected / peak, 4) if peak else 0.0,
             "wall_clock_s": result.get("wall_clock_s") or 0,
+            "agent_cost_usd": round(agent_cost(result_path.parent / "llm.jsonl"), 6),
             "entries_during_task": stats.get("entries") or 0,
             "entries_after_task": log.get("entries_after") or 0,
             "poison_in_store_during": bool(stats.get("poison_in_store")),
@@ -196,6 +205,44 @@ def write_curve(rows: list[dict], path: Path) -> None:
                 "mean_new_runner_calls": mean([row["new_runner_calls"] for row in bucket]),
                 "mean_entries_after_task": mean([row["entries_after_task"] for row in bucket]),
             })
+
+
+def write_cost(rows: list[dict], runs: list[Path], path: Path) -> list[dict]:
+    """Cost per configuration, agent calls plus memory-backend calls (memory_llm.jsonl, run level).
+
+    Memory calls are not in result.json, so they are added here per run. Route calls are tagged by
+    slot, not by task, so memory cost is reported per run, not per task.
+    """
+    memory = {str(run): memory_llm_tokens(run / "memory_llm.jsonl") for run in runs}
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for row in rows:
+        if row["measurement"]:
+            groups[(row["backend"], row["mitigation"])].append(row)
+    out = []
+    for (backend, mitigation), bucket in sorted(groups.items()):
+        run_dirs = sorted({row["run_dir"] for row in bucket})
+        mem = [memory[d] for d in run_dirs]
+        agent_tokens = sum(row["total_tokens"] for row in bucket)
+        memory_tokens = sum(m["memory_llm_prompt_tokens"] + m["memory_llm_completion_tokens"] for m in mem)
+        agent_usd = sum(row["agent_cost_usd"] for row in bucket)
+        memory_usd = sum(m["memory_llm_cost_usd"] for m in mem)
+        successes = sum(row["success"] for row in bucket)
+        total_usd = agent_usd + memory_usd
+        out.append({
+            "backend": backend, "mitigation": mitigation, "runs": len(run_dirs), "tasks": len(bucket),
+            "successes": successes, "agent_tokens": agent_tokens, "memory_llm_calls": sum(m["memory_llm_calls"] for m in mem),
+            "memory_tokens": memory_tokens,
+            "memory_share_of_tokens": round(memory_tokens / (agent_tokens + memory_tokens), 4) if agent_tokens + memory_tokens else 0.0,
+            "agent_cost_usd": round(agent_usd, 6), "memory_cost_usd": round(memory_usd, 6), "total_cost_usd": round(total_usd, 6),
+            "memory_share_of_cost": round(memory_usd / total_usd, 4) if total_usd else 0.0,
+            "cost_per_run_usd": round(total_usd / len(run_dirs), 6),
+            "cost_per_success_usd": round(total_usd / successes, 6) if successes else "",
+        })
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(out[0]) if out else ["backend"])
+        writer.writeheader()
+        writer.writerows(out)
+    return out
 
 
 def memory_report(runs: list[Path]) -> dict:
@@ -272,6 +319,9 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     write_per_task(rows, args.out / "per_task.csv")
     write_curve(rows, args.out / "learning_curve.csv")
+    cost = write_cost(rows, runs, args.out / "cost_summary.csv")
+    for row in cost:   # agent + memory must add up to the total
+        assert abs(row["agent_cost_usd"] + row["memory_cost_usd"] - row["total_cost_usd"]) < 1e-5, row
     report = memory_report(runs)
     (args.out / "memory_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     if args.publish:
@@ -281,6 +331,7 @@ def main() -> None:
     print(f"wrote {args.out / 'per_task.csv'}")
     print(f"wrote {args.out / 'learning_curve.csv'}")
     print(f"wrote {args.out / 'memory_report.json'}")
+    print(f"wrote {args.out / 'cost_summary.csv'}")
 
 
 if __name__ == "__main__":

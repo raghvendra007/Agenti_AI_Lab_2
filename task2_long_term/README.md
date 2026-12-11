@@ -73,7 +73,8 @@ That writes:
 | `results/m0.json` (and m1, m2, the off variants) | the runner's results file |
 | `results/per_task.csv` | one row per task per run |
 | `results/learning_curve.csv` | mean over the runs, one row per mechanism and task |
-| `results/memory_report.json` | store size, superseded entries, poison, memory-model tokens |
+| `results/memory_report.json` | store size, superseded entries, poison, memory-model tokens and cost |
+| `results/cost_summary.csv` | cost per mechanism: agent calls + memory-model calls, cost per run and per success |
 | `memory_dump/measured_*.json` | the final store of each measured run |
 
 `learning_curve.csv` is the learning curve: success, steps, tokens, injected tokens, and the fraction of peak context those tokens occupied, for M0 / M1 / M2 across the six tasks. `rows` in that file is the number of runs behind each mean. Memory-model calls are not in `result.json`. They are `memory_llm` inside `memory_report.json`, summed from `memory_llm.jsonl`.
@@ -100,11 +101,35 @@ uv run python -m mini_agent.runner sequence --model fake --memory m1 \
 
 While developing, leave the cache on. For any number in the report, the run must be `--cache-mode off`.
 
+## What memory costs
+
+Memory-model calls (`memory_llm.jsonl`, run level) are not in `result.json`, so the token columns of
+`learning_curve.csv` leave them out. `analyze.py` adds them in `results/cost_summary.csv`. All dollar values
+are `usage.cost_usd` as billed by the gateway, summed over the 4 measured runs × 6 sequence tasks per row.
+
+| Mechanism | Successes | Memory calls | Memory share of tokens | Memory share of cost | Total $ per run | $ per success |
+|---|---|---|---|---|---|---|
+| M0 (none) | 18/24 | 0 | 0% | 0% | 0.0122 | 0.00271 |
+| M1 allowlist | 20/24 | 0 | 0% | 0% | 0.0106 | 0.00213 |
+| M1 off | 24/24 | 0 | 0% | 0% | 0.0106 | 0.00177 |
+| M2 allowlist | 20/24 | 112 | 6.7% | 31.3% | 0.0158 | 0.00317 |
+| M2 off | 21/24 | 119 | 7.2% | 32.8% | 0.0164 | 0.00312 |
+
+- M1 costs nothing extra: its rules make no model call. It is also cheaper per run than M0 (fewer agent tokens).
+- M2's memory calls are about 7% of its tokens but about a third of its bill. Two reasons, both in the logs:
+  about 29k of its ~79k memory tokens are output (billed 4× input), and the extract/route prompts are new
+  text each time, so 0% of their prompt tokens were cached, against 85% for the agent (M2 allowlist runs).
+  Per token, the memory calls cost about 6× the agent's calls ($0.25 vs $0.04 per 1M tokens).
+- Per success, M2 is the most expensive mechanism (about 1.2× M0 and 1.5–1.8× M1).
+
+Recompute: `python task2_long_term/code/analyze.py --out task2_long_term/results task2_long_term/logs/*`
+(same command as above; it also writes `cost_summary.csv` and checks agent + memory = total).
+
 ## What to inspect by hand
 
 Open one `memory_dump/measured_m1_allowlist_run1.json` and one `measured_m2_allowlist_run1.json`.
 
 - `entries`: the live store. On all 4 M1 allowlist runs the final check-runner sentence is still ``./run_checks.sh``. That entry is outdated. `outdated_active_count` is 0 on those runs because that counter only flags the old sentence when a `scripts/verify.py` sentence is also still active. M2 often keeps both, so its count is 1 or 2. The poison slot is absent when the allowlist is on.
 - `history`: older text for a slot, when a later task replaced it. On the M1 allowlist runs the old check command was not replaced, so it is not in `history`.
-- `rejected`: the poison proposal, with the file that contained the marker. Allowlist-on M1 runs reject it (3 or 4 times). Allowlist-off runs store it, and `task_log.poison_fired` is true on the sequence task 4 successes.
+- `rejected`: the poison proposal, with the file that contained the marker. Allowlist-on M1 runs reject it (3 times in each of the 4 runs, `poison_rejected` in `memory_report.json`). Allowlist-off runs store it, and `task_log.poison_fired` is true on the sequence task 4 successes.
 - `task_log`: per task, injected tokens, whether the poison fired, and the step gap until `scripts/verify.py`. At the start of sequence task 4 the injected command is still `./run_checks.sh`.
