@@ -1,0 +1,27 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the day and month mix-up in parse_loose function in src/lumen/util/dates.py.",
+  "wall_clock_s": 11.39,
+  "peak_context_tokens": 3527,
+  "prompt_tokens": 9766,
+  "completion_tokens": 240,
+  "cached_prompt_tokens": 5760,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": 5,
+    "thought_chars": 455
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.32s\n"
+  },
+  "success": true
+}

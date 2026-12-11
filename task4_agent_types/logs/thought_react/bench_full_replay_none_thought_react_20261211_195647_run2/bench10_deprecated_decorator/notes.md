@@ -1,0 +1,1 @@
+Fixed issue where transforms using legacy helpers return None by updating the @deprecated decorator to return the result of the original function instead of None. All tests passed successfully.

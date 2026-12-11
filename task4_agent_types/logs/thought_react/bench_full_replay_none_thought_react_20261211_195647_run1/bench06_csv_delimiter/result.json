@@ -1,0 +1,27 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Updated CsvSource to prioritize the provided delimiter over the default configuration delimiter.",
+  "wall_clock_s": 14.22,
+  "peak_context_tokens": 3741,
+  "prompt_tokens": 10198,
+  "completion_tokens": 579,
+  "cached_prompt_tokens": 6272,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": 5,
+    "thought_chars": 540
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.57s\n"
+  },
+  "success": true
+}

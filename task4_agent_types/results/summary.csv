@@ -1,0 +1,4 @@
+loop,runs,tasks,successes,success_run1,success_run2,mean_steps,prompt_tokens,completion_tokens,cached_share,calls,critique_calls,mean_wall_s,cost_usd,cost_per_task_usd,cost_per_success_usd
+act_only,2,20,10,5,5,12.1,1079628,12445,0.86,241,0,24.8,0.09943,0.00497,0.00994
+thought_react,2,20,13,6,7,12.1,1431752,26308,0.887,242,0,39.7,0.13486,0.00674,0.01037
+reflexion,2,20,9,4,5,13.1,661990,17496,0.763,273,11,25.5,0.0716,0.00358,0.00796

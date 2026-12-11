@@ -1,0 +1,27 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "The configuration key for default stages was corrected from 'pipeline.default_stage' to 'pipeline.default_stages' in src/lumen/core/pipeline.py.",
+  "wall_clock_s": 16.1,
+  "peak_context_tokens": 4995,
+  "prompt_tokens": 22343,
+  "completion_tokens": 521,
+  "cached_prompt_tokens": 16896,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": 8,
+    "thought_chars": 1527
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.51s\n"
+  },
+  "success": true
+}

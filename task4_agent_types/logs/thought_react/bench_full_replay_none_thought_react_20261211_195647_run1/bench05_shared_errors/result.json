@@ -1,0 +1,27 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 23,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the shared error reporting in the pipeline by changing the errors list to an instance variable and ensuring consistent indentation.",
+  "wall_clock_s": 89.5,
+  "peak_context_tokens": 13246,
+  "prompt_tokens": 132096,
+  "completion_tokens": 2462,
+  "cached_prompt_tokens": 118784,
+  "calls": 23,
+  "cache_hits": 0,
+  "tool_calls": 23,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": 23,
+    "thought_chars": 3719
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.76s\n"
+  },
+  "success": true
+}
