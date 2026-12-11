@@ -1,0 +1,56 @@
+{
+  "config": {
+    "suite": "sequence",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "react",
+    "loop_options": "{}",
+    "model": null,
+    "runs": 1,
+    "limit": 1,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": null,
+    "cache_mode": "read_write",
+    "cache_salt": "a08ceb5a|run1",
+    "out": null,
+    "run_dir": "/Users/raghvendratiwari/Downloads/lab2/runs",
+    "extra_modules": ""
+  },
+  "summary": {
+    "label": "sequence_full_replay_none_react",
+    "tasks": 1,
+    "runs": 1,
+    "rows": 1,
+    "finished": true,
+    "success_rate": 0.0,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "mean_steps": 0.0,
+    "wall_clock_s": 0.0,
+    "calls": 0,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "seq1_dedupe",
+      "success": false,
+      "stop_reason": "error",
+      "error": "ModuleNotFoundError(\"No module named 'openai'\")",
+      "steps": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "peak_context_tokens": 0,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "react",
+      "model": "default",
+      "order": 1
+    }
+  ]
+}

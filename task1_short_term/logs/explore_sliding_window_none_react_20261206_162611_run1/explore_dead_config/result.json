@@ -1,0 +1,39 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": [
+    "io.null_marker",
+    "legacy.coerce_enabled",
+    "reporting.format",
+    "reporting.destination",
+    "telemetry.endpoint"
+  ],
+  "wall_clock_s": 10.71,
+  "peak_context_tokens": 5785,
+  "prompt_tokens": 13461,
+  "completion_tokens": 418,
+  "cached_prompt_tokens": 7310,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "sliding_window",
+    "keep_last": 4,
+    "dropped_steps": 0,
+    "dropped_messages": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

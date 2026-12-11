@@ -1,0 +1,5 @@
+policy,runs,rows,finished,pass@1,pass@3,total_prompt_tokens,total_completion_tokens,peak_context_tokens,mean_steps,wall_clock_s,stop_reasons
+P0_full_replay,3,21,True,0.667,0.714,252584,11525,8784,4.67,409.5,"{""submitted"": 16, ""context_limit"": 5}"
+P1_sliding_window,3,21,True,0.714,0.714,281571,10453,9455,5.05,289.9,"{""submitted"": 16, ""context_limit"": 5}"
+P2_observation_shaping,3,21,True,0.286,0.571,688544,24077,4830,15.14,967.5,"{""submitted"": 19, ""max_steps"": 2}"
+P3_compaction,3,21,True,0.762,0.857,625212,41525,10538,7.71,737.5,"{""submitted"": 19, ""context_limit"": 2}"

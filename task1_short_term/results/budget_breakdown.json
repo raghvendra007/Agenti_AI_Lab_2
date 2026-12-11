@@ -1,0 +1,62 @@
+{
+  "P0_explore_wrong_docstrings_run1": [
+    {
+      "tag": "step1",
+      "type": "call",
+      "total_context_tokens": 1072,
+      "notes_file_tokens": 0,
+      "buckets": {
+        "system_prompt": 133,
+        "tool_schemas": 867,
+        "task_and_memory": 72,
+        "summary_or_scratchpad": 0,
+        "tool_observations": 0,
+        "conversation_history": 0
+      }
+    },
+    {
+      "tag": "step5",
+      "type": "refused",
+      "total_context_tokens": 8449,
+      "notes_file_tokens": 0,
+      "buckets": {
+        "system_prompt": 133,
+        "tool_schemas": 867,
+        "task_and_memory": 72,
+        "summary_or_scratchpad": 0,
+        "tool_observations": 7280,
+        "conversation_history": 97
+      }
+    }
+  ],
+  "P3_explore_wrong_docstrings_run1": [
+    {
+      "tag": "step1",
+      "type": "call",
+      "total_context_tokens": 1072,
+      "notes_file_tokens": 164,
+      "buckets": {
+        "system_prompt": 133,
+        "tool_schemas": 867,
+        "task_and_memory": 72,
+        "summary_or_scratchpad": 0,
+        "tool_observations": 0,
+        "conversation_history": 0
+      }
+    },
+    {
+      "tag": "step11",
+      "type": "call",
+      "total_context_tokens": 5763,
+      "notes_file_tokens": 164,
+      "buckets": {
+        "system_prompt": 133,
+        "tool_schemas": 867,
+        "task_and_memory": 72,
+        "summary_or_scratchpad": 516,
+        "tool_observations": 3982,
+        "conversation_history": 193
+      }
+    }
+  ]
+}

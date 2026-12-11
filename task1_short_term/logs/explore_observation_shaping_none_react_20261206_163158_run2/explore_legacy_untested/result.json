@@ -1,0 +1,49 @@
+{
+  "task_id": "explore_legacy_untested",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": [
+    "src/lumen/transforms/clip_max_score.py",
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/drop_field_value.py",
+    "src/lumen/transforms/offset_weight.py",
+    "src/lumen/transforms/scale_price.py",
+    "src/lumen/transforms/scale_value.py"
+  ],
+  "wall_clock_s": 10.79,
+  "peak_context_tokens": 1664,
+  "prompt_tokens": 6304,
+  "completion_tokens": 425,
+  "cached_prompt_tokens": 3443,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "observation_shaping",
+    "max_obs_chars": 600,
+    "max_obs_lines": 18,
+    "chars_saved_last_call": 4659,
+    "dedup_hits_last_call": 2
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.333,
+    "recall": 0.5,
+    "f1": 0.4,
+    "expected_count": 4,
+    "submitted_count": 6,
+    "missing": [
+      "src/lumen/transforms/filter_eq_score.py",
+      "src/lumen/transforms/filter_eq_weight.py"
+    ],
+    "extra": [
+      "src/lumen/transforms/clip_max_score.py",
+      "src/lumen/transforms/drop_field_value.py",
+      "src/lumen/transforms/offset_weight.py",
+      "src/lumen/transforms/scale_value.py"
+    ]
+  },
+  "success": false
+}

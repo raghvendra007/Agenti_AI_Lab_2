@@ -10,5 +10,4 @@ __pycache__/
 
 # created by the runner (copy the logs you submit out of runs/)
 runs/
-results/
-logs/
+

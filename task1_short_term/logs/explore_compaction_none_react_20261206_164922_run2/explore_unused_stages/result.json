@@ -1,0 +1,49 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 18,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_min_amount",
+    "default_alt_count",
+    "default_fill_weight",
+    "filter_eq_score",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "offset_weight",
+    "scale_price",
+    "scale_alt_weight",
+    "to_text_count"
+  ],
+  "wall_clock_s": 101.53,
+  "peak_context_tokens": 6721,
+  "prompt_tokens": 85333,
+  "completion_tokens": 6439,
+  "cached_prompt_tokens": 40251,
+  "calls": 24,
+  "cache_hits": 0,
+  "tool_calls": 28,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "threshold": 5500,
+    "keep_recent_steps": 2,
+    "compactions": 6,
+    "tokens_before_last": 7118,
+    "tokens_after_last": 4116
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909,
+    "expected_count": 12,
+    "submitted_count": 10,
+    "missing": [
+      "round_to_value",
+      "tag_amount"
+    ],
+    "extra": []
+  },
+  "success": false
+}
