@@ -1,0 +1,27 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "submitted",
+  "submitted": "The pipeline's error handling was revised by changing `errors` to an instance variable, ensuring each pipeline run maintains its error list separately, and correcting the access to `exc` during error handling.",
+  "wall_clock_s": 72.55,
+  "peak_context_tokens": 18925,
+  "prompt_tokens": 262318,
+  "completion_tokens": 2777,
+  "cached_prompt_tokens": 242944,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 31,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": 31,
+    "thought_chars": 5292
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "  assert pipeline.run([{\"value\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert [] == ['Broken: broken']\nE         \nE         Right contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.05s\n"
+  },
+  "success": false
+}

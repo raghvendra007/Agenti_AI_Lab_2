@@ -1,0 +1,26 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the pipeline error reporting mechanism to ensure that only errors from the current pipeline execution are reported."
+  ],
+  "wall_clock_s": 50.98,
+  "peak_context_tokens": 9654,
+  "prompt_tokens": 63124,
+  "completion_tokens": 461,
+  "cached_prompt_tokens": 52736,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.05s\n"
+  },
+  "success": false
+}

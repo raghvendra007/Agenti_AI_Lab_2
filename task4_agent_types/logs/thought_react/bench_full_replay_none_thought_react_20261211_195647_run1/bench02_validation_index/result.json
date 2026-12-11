@@ -1,0 +1,27 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 240.49,
+  "peak_context_tokens": 13856,
+  "prompt_tokens": 199759,
+  "completion_tokens": 4322,
+  "cached_prompt_tokens": 187264,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 5,
+  "policy_stats": {
+    "thoughts": 30,
+    "thought_chars": 5960
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "d, fields)\\n        if missing:\\n            errors.append(f'record {index}: missing {', '.join(missing)}')\\n        if strict and not record:\\n            errors.append(f'record {index}: empty record')\\n        if len(errors) >= max_errors:\\n       \nE                                           ^\nE   SyntaxError: unexpected character after line continuation character\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench02_validation_index.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.30s\n"
+  },
+  "success": false
+}

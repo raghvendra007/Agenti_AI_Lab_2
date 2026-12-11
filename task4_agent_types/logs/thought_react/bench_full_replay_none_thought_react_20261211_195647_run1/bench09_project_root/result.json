@@ -1,0 +1,27 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "The path to 'project.toml' was corrected in 'src/lumen/core/config.py'. Now all tests pass.",
+  "wall_clock_s": 17.15,
+  "peak_context_tokens": 4056,
+  "prompt_tokens": 14723,
+  "completion_tokens": 418,
+  "cached_prompt_tokens": 9216,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": 7,
+    "thought_chars": 1004
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.33s\n"
+  },
+  "success": true
+}

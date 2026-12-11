@@ -1,0 +1,26 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Updated index reporting in the validate_all function to be consistent with the expected output."
+  ],
+  "wall_clock_s": 20.69,
+  "peak_context_tokens": 5005,
+  "prompt_tokens": 25470,
+  "completion_tokens": 682,
+  "cached_prompt_tokens": 20096,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.36s\n"
+  },
+  "success": true
+}

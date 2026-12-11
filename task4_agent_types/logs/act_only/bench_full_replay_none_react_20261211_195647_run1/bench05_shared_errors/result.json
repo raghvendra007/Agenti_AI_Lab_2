@@ -1,0 +1,26 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Modified the error logging in the Pipeline class to include validation check before appending errors to avoid mixing errors from different pipeline runs."
+  ],
+  "wall_clock_s": 12.08,
+  "peak_context_tokens": 4499,
+  "prompt_tokens": 21017,
+  "completion_tokens": 232,
+  "cached_prompt_tokens": 15872,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "                 raise\n>               self.errors.append(f\"{type(stage).__name__}: {exc}\") if stage.is_valid else None\n                                                                        ^^^^^^^^^^^^^^\nE               AttributeError: 'Broken' object has no attribute 'is_valid'\n\nsrc/lumen/core/pipeline.py:32: AttributeError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.06s\n"
+  },
+  "success": false
+}
