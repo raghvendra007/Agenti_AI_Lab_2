@@ -1,0 +1,35 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline.errors` to be initialized per instance instead of shared as a class-level list, so errors from one pipeline cannot appear in another pipeline\u2019s report. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 20.78,
+  "peak_context_tokens": 5999,
+  "prompt_tokens": 33669,
+  "completion_tokens": 1084,
+  "cached_prompt_tokens": 0,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 2,
+  "policy_stats": {
+    "policy": "prefix_breaker",
+    "requests": 8,
+    "prefix_breaks": 7,
+    "first_break_at": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.12s\n"
+  },
+  "success": true
+}

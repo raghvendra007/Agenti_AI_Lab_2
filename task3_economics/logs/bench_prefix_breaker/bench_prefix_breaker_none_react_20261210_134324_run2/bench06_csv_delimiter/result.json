@@ -1,0 +1,35 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` so an explicitly supplied delimiter is used; the configured delimiter is now only used when `delimiter` is `None`. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 19.21,
+  "peak_context_tokens": 5062,
+  "prompt_tokens": 27468,
+  "completion_tokens": 1113,
+  "cached_prompt_tokens": 0,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 1,
+  "policy_stats": {
+    "policy": "prefix_breaker",
+    "requests": 8,
+    "prefix_breaks": 7,
+    "first_break_at": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "success": true
+}

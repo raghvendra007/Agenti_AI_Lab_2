@@ -1,0 +1,55 @@
+Runs: 1   tasks: 10   completed attempts: 10   submitted final outputs: 10   successful: 10   failed: 0   models: openai.gpt-6-luna
+  completed  = every attempt that ran, whatever its stop reason (context_limit included)
+  successful = a task whose result passed the suite's check
+  reviewed   = each submitted final output (one per task whose last attempt ended with submit); context_limit/max_steps stops have nothing to review
+  rework     = each task that did not pass the check, context_limit stops included
+
+Cache
+  model calls                      83  (+0 refused: context limit, not sent)
+  replayed from local .llm_cache   0 (0%)   <- not new measurements
+  gateway response-cache hits      0
+  gateway prompt cache             63 calls hit, 20 missed; 271,710 of 334,568 prompt tokens cached (81.2%)
+
+Tokens and cost per component (input scaled to billed prompt tokens; pricing.json)
+  component         tokens   share   cached         cost   share
+  tools             64,193   19.2%      81%    $0.002077   13.7%
+  system             9,847    2.9%      81%    $0.000319    2.1%
+  task               6,002    1.8%      80%    $0.000196    1.3%
+  memory                 0    0.0%        -    $0.000000    0.0%
+  history           10,935    3.3%      75%    $0.000420    2.8%
+  observations     243,591   72.8%      82%    $0.007563   49.9%
+  output             9,164                     $0.004582   30.2%
+  total                                        $0.015156
+
+Check against the gateway's billed cost (calls not replayed from .llm_cache)
+  pricing.json $0.015156   billed cost_usd $0.014986   difference +0.000170 (+1.14%)   calls without cost_usd: 0
+
+Cost model
+  T1_model_calls                     $0.015156  measured  logged tokens x pricing.json, agent and memory-backend calls
+  T2_tools_infrastructure            $0.007256  estimated measured wall clock 174.2 s x compute_per_hour 0.15 (upper bound: includes model latency)
+  T3_retries_failures                $0.000000  measured  T1+T2 of attempts that did not produce a success  [T1+T2 (not added again)]
+  T4_human_verification_rework         $100.00  estimated 10 submitted final outputs reviewed x 10 min + 0 failed tasks x 10 min, at $60.0/h
+  total (T1 + T2 + T4)                 $100.02
+
+Retry amplification (T3)
+  definition: 1/p = completed attempts per success, p = successes / completed attempts; extra cost = (1/p - 1) x mean T1+T2 per attempt, per success (attempts assumed independent)
+  p = 1.000   1/p = 1.000 attempts per success
+  T1+T2 per attempt $0.002241   per success $0.002241   extra from retries $0.000000 per success, $0.000000 in total
+
+Per task (completed = every attempt that ran; successful = passed the check)
+  per completed task     model    $0.001516   total       $10.00
+  per successful task    model    $0.001516   total       $10.00
+
+  task                            ok           stop steps att calls   prompt   cached    out     pricing      billed  wall s
+  bench01_to_str_none             OK      submitted    12   1    12   40,885   35,289    546   $0.001325   $0.001308    22.4
+  bench02_validation_index        OK      submitted     8   1     8   30,798   24,670    747   $0.001386   $0.001370    16.1
+  bench03_negative_amounts        OK      submitted     7   1     7   21,224   16,007  1,161   $0.001393   $0.001376    16.9
+  bench04_thousands_sep           OK      submitted     7   1     7   27,305   21,094  1,699   $0.001837   $0.001820    20.3
+  bench05_shared_errors           OK      submitted     7   1     7   29,135   22,277    677   $0.001419   $0.001401    12.3
+  bench06_csv_delimiter           OK      submitted     8   1     8   25,521   20,253    558   $0.001140   $0.001123    13.8
+  bench07_parse_loose             OK      submitted     7   1     7   16,971   12,878    376   $0.000828   $0.000811    13.5
+  bench08_default_stages          OK      submitted    12   1    12   76,921   67,755  2,184   $0.002915   $0.002898    29.4
+  bench09_project_root            OK      submitted     9   1     9   42,554   34,547    715   $0.001704   $0.001687    18.3
+  bench10_deprecated_decorator    OK      submitted     6   1     6   23,254   16,940    501   $0.001209   $0.001192    11.0
+
+json: task3_economics/results/bench_luna_baseline_cost_report.json

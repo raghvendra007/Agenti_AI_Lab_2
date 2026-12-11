@@ -1,0 +1,29 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` so an explicitly supplied delimiter is used, while `None` continues to select the configured delimiter. The bug was using `delimiter` as a truthy check but then returning the configuration value instead. `./run_checks.sh` passes: 90 tests passed and lint reports no problems.",
+  "wall_clock_s": 12.97,
+  "peak_context_tokens": 4953,
+  "prompt_tokens": 20368,
+  "completion_tokens": 601,
+  "cached_prompt_tokens": 14925,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "prefix_stable",
+    "requests": 6,
+    "prefix_breaks": 0,
+    "first_break_at": []
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "success": true
+}

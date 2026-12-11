@@ -1,0 +1,81 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 42,
+  "stop_reason": "token_budget",
+  "submitted": null,
+  "wall_clock_s": 148.88,
+  "peak_context_tokens": 21007,
+  "prompt_tokens": 439095,
+  "completion_tokens": 5525,
+  "cached_prompt_tokens": 417152,
+  "calls": 41,
+  "cache_hits": 0,
+  "tool_calls": 41,
+  "tool_errors": 7,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "p.py:5: AssertionError\n________________________ test_simple_amounts_still_work ________________________\n\n    def test_simple_amounts_still_work():\n>       assert to_cents(\"12,50\") == 1250\nE       AssertionError: assert 125000 == 1250\nE        +  where 125000 = to_cents('12,50')\n\ntests/hidden/test_bench04_thousands_sep.py:11: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_thousands_separators\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_simple_amounts_still_work\n2 failed in 0.01s\n"
+  },
+  "retry": {
+    "variant": "sequential",
+    "max_attempts": 3,
+    "attempts_used": 3,
+    "success_attempt": null,
+    "submitted_attempts": 2,
+    "per_attempt": [
+      {
+        "attempt": 1,
+        "stop_reason": "submitted",
+        "steps": 7,
+        "submitted": true,
+        "prompt_tokens": 14116,
+        "cached_prompt_tokens": 9856,
+        "completion_tokens": 415,
+        "calls": 7,
+        "peak_context_tokens": 3802,
+        "wall_clock_s": 13.68,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "context_at_start": 1089
+      },
+      {
+        "attempt": 2,
+        "stop_reason": "submitted",
+        "steps": 5,
+        "submitted": true,
+        "prompt_tokens": 21784,
+        "cached_prompt_tokens": 19840,
+        "completion_tokens": 394,
+        "calls": 5,
+        "peak_context_tokens": 5688,
+        "wall_clock_s": 18.03,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "context_at_start": 3863
+      },
+      {
+        "attempt": 3,
+        "stop_reason": "token_budget",
+        "steps": 30,
+        "submitted": false,
+        "prompt_tokens": 403195,
+        "cached_prompt_tokens": 387456,
+        "completion_tokens": 4716,
+        "calls": 29,
+        "peak_context_tokens": 21007,
+        "wall_clock_s": 117.17,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "context_at_start": 5747
+      }
+    ]
+  },
+  "success": false
+}

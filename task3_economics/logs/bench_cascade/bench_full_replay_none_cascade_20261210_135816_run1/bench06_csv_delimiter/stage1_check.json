@@ -1,0 +1,7 @@
+{
+  "stage1_success": true,
+  "hidden_ok": true,
+  "project_tests_ok": true,
+  "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.15s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

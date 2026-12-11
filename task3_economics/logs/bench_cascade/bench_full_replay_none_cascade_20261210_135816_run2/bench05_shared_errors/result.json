@@ -1,0 +1,42 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 36,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the shared errors bug by initializing `errors` on each `Pipeline` instance instead of as a mutable class attribute. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+  "wall_clock_s": 59.81,
+  "peak_context_tokens": 9638,
+  "prompt_tokens": 183082,
+  "completion_tokens": 1785,
+  "cached_prompt_tokens": 164743,
+  "calls": 36,
+  "cache_hits": 0,
+  "tool_calls": 45,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "no_submit",
+      "repro_red"
+    ],
+    "stage1_steps": 30,
+    "stage1_stop_reason": "max_steps",
+    "changed_files": [
+      "src/lumen/core/pipeline.py"
+    ],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 1,
+    "repro_output_fixed": "e_cascade_20261210_135816_run2/workspace_bench05_shared_errors/src/lumen/core/registry.py\", line 29, in get_stage\n    raise KeyError(f\"unknown stage {name!r}\")\nKeyError: \"unknown stage 'scale_value'\"\n",
+    "stage2_steps": 6
+  },
+  "success": true
+}

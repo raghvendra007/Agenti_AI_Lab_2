@@ -1,0 +1,41 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 42,
+  "stop_reason": "submitted",
+  "submitted": "Fixed default pipeline initialization in `src/lumen/core/pipeline.py`: it now loads the configured `pipeline.default_stages` key and imports transforms so their stages are registered when constructing a pipeline. Explicit stage lists, including an empty list, remain unchanged. Verified with `bash run_checks.sh` (90 passed, 2 deselected; lint passed) and the integration tests (2 passed).",
+  "wall_clock_s": 85.33,
+  "peak_context_tokens": 9982,
+  "prompt_tokens": 227583,
+  "completion_tokens": 3350,
+  "cached_prompt_tokens": 200852,
+  "calls": 42,
+  "cache_hits": 0,
+  "tool_calls": 58,
+  "tool_errors": 4,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.10s\n"
+  },
+  "cascade": {
+    "cheap": "openai.gpt-4o-mini",
+    "strong": "openai.gpt-6-luna",
+    "escalated": true,
+    "signals": [
+      "no_submit",
+      "no_src_change",
+      "repro_red"
+    ],
+    "stage1_steps": 30,
+    "stage1_stop_reason": "max_steps",
+    "changed_files": [],
+    "repro_exit_original": 1,
+    "repro_exit_fixed": 1,
+    "repro_output_fixed": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Output did not match expected. Got: [{'score': 10}, {'score': -5}, {'score': 15}], Expected: [{'score': 10}, {'score': 0}, {'score': 15}]\n",
+    "stage2_steps": 12
+  },
+  "success": true
+}

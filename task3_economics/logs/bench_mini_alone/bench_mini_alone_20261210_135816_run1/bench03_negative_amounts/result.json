@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 14,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fix negative amounts handling in the money utility functions.",
+    "Updated `to_cents` function to correctly compute the amount for negative values.",
+    "Updated `format_cents` function to display negative amounts properly."
+  ],
+  "wall_clock_s": 24.18,
+  "peak_context_tokens": 5222,
+  "prompt_tokens": 36296,
+  "completion_tokens": 690,
+  "cached_prompt_tokens": 30080,
+  "calls": 14,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "___________________\n\n    def test_refund_cancels_payment():\n>       assert to_cents(\"12,50\") + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + 1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n2 failed, 2 passed in 0.02s\n"
+  },
+  "success": false
+}

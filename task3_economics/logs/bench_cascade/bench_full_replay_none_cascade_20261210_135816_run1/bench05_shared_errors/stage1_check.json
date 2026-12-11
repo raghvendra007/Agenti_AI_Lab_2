@@ -1,0 +1,7 @@
+{
+  "stage1_success": false,
+  "hidden_ok": false,
+  "project_tests_ok": true,
+  "detail": "_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.02s\n",
+  "measured_with": "hidden check + project tests, after the run (not seen by the cascade)"
+}

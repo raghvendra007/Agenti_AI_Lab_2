@@ -1,0 +1,65 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 40,
+  "stop_reason": "submitted",
+  "submitted": [
+    "The errors list in the Pipeline class was changed to an instance variable in its constructor to ensure it is unique to each pipeline run."
+  ],
+  "wall_clock_s": 121.31,
+  "peak_context_tokens": 13766,
+  "prompt_tokens": 258460,
+  "completion_tokens": 2560,
+  "cached_prompt_tokens": 233856,
+  "calls": 40,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "retry": {
+    "variant": "independent",
+    "max_attempts": 3,
+    "attempts_used": 2,
+    "success_attempt": 2,
+    "submitted_attempts": 1,
+    "per_attempt": [
+      {
+        "attempt": 1,
+        "stop_reason": "max_steps",
+        "steps": 30,
+        "submitted": false,
+        "prompt_tokens": 226226,
+        "cached_prompt_tokens": 211456,
+        "completion_tokens": 1969,
+        "calls": 30,
+        "peak_context_tokens": 13766,
+        "wall_clock_s": 102.72,
+        "oracle_success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false
+      },
+      {
+        "attempt": 2,
+        "stop_reason": "submitted",
+        "steps": 10,
+        "submitted": true,
+        "prompt_tokens": 32234,
+        "cached_prompt_tokens": 22400,
+        "completion_tokens": 591,
+        "calls": 10,
+        "peak_context_tokens": 5379,
+        "wall_clock_s": 18.59,
+        "oracle_success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true
+      }
+    ]
+  },
+  "success": true
+}

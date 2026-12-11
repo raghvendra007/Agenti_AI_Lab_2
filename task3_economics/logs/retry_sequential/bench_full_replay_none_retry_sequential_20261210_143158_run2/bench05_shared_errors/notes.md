@@ -1,0 +1,1 @@
+The last attempt to resolve the bug was unsuccessful due to persistent indentation and scope issues with local variable 'exc' in the 'Pipeline' class's 'run' method.
