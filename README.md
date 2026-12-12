@@ -7,9 +7,10 @@ Agentic Software Engineering · Winter Semester 2026/27 · Paderborn University
 | Name | Matriculation Number | Primary Focus |
 | :--- | :--- | :--- |
 | Raghvendra Tiwari | `4117267` | Task 1 – Short-Term Memory |
-| Nithya | `4010150` | Task 2 – Long-Term Memory |
-| `<Member 3>` | `<matriculation-number>` | Task 3 – Economics |
-| `<Member 4>` | `<matriculation-number>` | Task 4 – Agent Types (Optional) |
+| Nithya Susan George | `4010150` | Task 2 – Long-Term Memory |
+| Mohammad Alfahad | `7395527` | Task 3 – Economics |
+| Sayemah Amin | `7401301` | Task 3 – Economics |
+| Mustafizur Rahman Rafee | `7405297` | Task 4 – Agent Types (Optional) |
 
 *(See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) for a detailed per-person breakdown.)*
 
