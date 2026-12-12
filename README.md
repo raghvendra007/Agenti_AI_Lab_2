@@ -6,9 +6,10 @@ Agentic Software Engineering · Winter Semester 2026/27 · Paderborn University
 
 | Name | Matriculation Number | Primary Focus |
 | :--- | :--- | :--- |
-| Raghvendra Tiwari | `<matriculation-number>` | Task 1 – Short-Term Memory |
-| Nitya | `<matriculation-number>` | Task 2 – Long-Term Memory |
+| Raghvendra Tiwari | `4117267` | Task 1 – Short-Term Memory |
+| Nithya | `4010150` | Task 2 – Long-Term Memory |
 | `<Member 3>` | `<matriculation-number>` | Task 3 – Economics |
+| `<Member 4>` | `<matriculation-number>` | Task 4 – Agent Types (Optional) |
 
 *(See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) for a detailed per-person breakdown.)*
 
@@ -26,7 +27,8 @@ lab2/
 ├── environment/              # lumen repository + explore, sequence, and bench suites
 ├── task1_short_term/         # Task 1: context policies (P0–P3), budget breakdown, results, logs
 ├── task2_long_term/          # Task 2: memory backends (M0–M2), write policy, analysis, results, logs
-└── task3_economics/          # Task 3: cost_report.py, prefix caching, cascade, retries, recommendation
+├── task3_economics/          # Task 3: cost_report.py, prefix caching, cascade, retries, recommendation
+└── task4_agent_types/        # Task 4 (optional): ReAct (thought), Reflexion, act-only ablation, report
 ```
 
 ---
@@ -123,3 +125,21 @@ bash task2_long_term/run_measured.sh
 
 ### How to Reproduce Task 3
 See [`task3_economics/README.md`](task3_economics/README.md) for all run commands and report generation scripts.
+
+---
+
+## Task 4 – Agent Types (Optional, `task4_agent_types/`)
+
+### What Was Built
+- **`task4_agent_types/loops.py`** — Compares three control loops on the same tool layer (`mini_agent/tools.py`) and budget (`--max-steps 30`, `--max-prompt-tokens 400000`) on `bench/`:
+  - **Act-only (`react`, ablation)**: Provided baseline loop with no visible thought next to tool calls.
+  - **A – ReAct (`thought_react`)**: Adds a required `thought` argument ("why this action") to every tool schema, strips it before executing the tool, and logs `policy_stats.thoughts`.
+  - **B – Reflexion (`reflexion`)**: Splits the 30-step budget across up to `n=3` attempts (10 steps per attempt), evaluates using `./run_checks.sh` or `scripts/verify.py`, writes a verbal self-critique on failure, and restores the workspace via `checks.snapshot_workspace`/`restore_workspace`.
+- **`task4_agent_types/report.py` & `run_measured.sh`** — Runs all three loops with `openai.gpt-4o-mini` (`--runs 2 --cache-mode off`) and generates `results/summary.csv` and `results/per_task.csv` from `llm.jsonl` logs.
+
+### How to Reproduce Task 4
+See `task4_agent_types/README.md` for full details.
+```bash
+bash task4_agent_types/run_measured.sh
+.venv/bin/python task4_agent_types/report.py
+```

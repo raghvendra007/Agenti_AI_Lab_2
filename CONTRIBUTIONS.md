@@ -18,3 +18,7 @@
 ## `<Member 3>` — Task 3 (Economics)
 - Implemented `task3_economics/cost_report.py`, cost levers (`prefix_cache.py`, `cascade.py`), retry experiments (`retry.py`), analysis scripts (`levers.py`, `retry_report.py`, `measure_cascade.py`), and `task3_economics/recommendation.md`.
 
+## `<Member 4>` — Task 4 (Agent Types, Optional)
+- Implemented `thought_react` (ReAct with required `thought` argument on every tool schema) and `reflexion` (3 attempts × 10 steps, grounded check evaluation, self-critique, and workspace snapshot/restore) in `task4_agent_types/loops.py`.
+- Implemented `task4_agent_types/run_measured.sh` and `task4_agent_types/report.py`, ran `bench/` evaluations with `openai.gpt-4o-mini` (`--runs 2 --cache-mode off`) across `react` (act-only ablation), `thought_react`, and `reflexion`, and generated `results/summary.csv` and `results/per_task.csv`.
+
